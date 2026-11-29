@@ -473,7 +473,10 @@ The collector reads the JSON from GitHub on every cycle - no changes needed on o
 ```
 https://peers.cumulo.me/peers/<chain>/<network>/peers.json
 https://peers.cumulo.me/peers/<chain>/<network>/peers.txt
+https://peers.cumulo.me/peers/<chain>/<network>/peers_p2p.txt
 ```
+
+`peers_p2p.txt` exists only on chains where the handshake probe is active (see [section 7](#7-p2p-handshake-probe)).
 
 **Available chains:**
 
@@ -509,6 +512,37 @@ PEERS=$(curl -s https://peers.cumulo.me/peers/cosmos/testnet/peers.txt)
 sed -i -e "/^\[p2p\]/,/^\[/{s/^[[:space:]]*persistent_peers *=.*/persistent_peers = \"$PEERS\"/}" \
   $HOME/.gaia/config/config.toml
 ```
+
+On chains where the handshake probe is active, `peers.txt` is normally the handshake-verified list, but if the probe cannot run in a
+cycle it holds the TCP-based fallback instead (see "Safety net" in [section 7](#7-p2p-handshake-probe)), and the file itself does not
+say which one it is. If a script needs the guarantee, use `peers_p2p.txt` below, or read `list_source` in `peers.json`.
+
+### peers_p2p.txt
+
+Same format as `peers.txt`, but strict: it contains only peers whose latest handshake succeeded and that pass the stability rule, and it
+is **never** replaced by the TCP fallback and has no minimum size. It can be short, or empty (a file with a single newline). It is only
+rewritten in cycles where the probe really ran. If a cycle cannot run it, the previous content is kept; the first cycle that finds it
+older than 65 minutes (the third failed cycle in a row) empties the file, so old verifications are never offered as current. The `Last-Modified` response header of the file (and
+`p2p_list_updated_at` in `peers.json`) tells you when it was last written.
+
+An empty value must not be applied, or `persistent_peers` ends up empty. This command leaves the config untouched in that case, and
+when the download fails:
+
+```bash
+PEERS=$(curl -sf https://peers.cumulo.me/peers/cosmos/mainnet/peers_p2p.txt)
+if [ -n "$PEERS" ]; then
+  sed -i -e "/^\[p2p\]/,/^\[/{s/^[[:space:]]*persistent_peers *=.*/persistent_peers = \"$PEERS\"/}" \
+    $HOME/.gaia/config/config.toml
+else
+  echo "No handshake-verified peers right now, config left unchanged"
+fi
+```
+
+| File | Guarantee |
+|---|---|
+| `peers.txt` | Best effort. Handshake-verified list, or the TCP fallback if the probe could not run. Never empty because of the probe. |
+| `peers_p2p.txt` | Handshake-verified only. May be short or empty. |
+| `peers.json` | Everything, with provenance: per-peer `p2p_status` and, for the list as a whole, `list_source`. |
 
 ### peers.json
 
@@ -560,6 +594,15 @@ On chains where the handshake probe is active (see [section 7](#7-p2p-handshake-
 | `p2p_checked_at` | ISO8601 or null | When the peer last gave a conclusive handshake result. |
 
 Chains without the probe do not have these fields.
+
+On the same chains `peers.json` also says where the published list comes from:
+
+| Field | Type | Description |
+|---|---|---|
+| `list_source` | string | `p2p` when the published list is the handshake-verified one, `tcp` when the TCP fallback was published in that cycle. |
+| `list_reason` | string or null | `null` when `list_source` is `p2p`. Otherwise why the fallback was used (for example `probe did not run`, `12/20 probes skipped` or `P2P list 8 < min_peers 10`). |
+| `p2p_peer_count` | int | How many of the listed peers have `p2p_status` `ok`. In the fallback list this can be lower than `peer_count`. |
+| `p2p_list_updated_at` | ISO8601 or null | When `peers_p2p.txt` was last written. |
 
 ### Response headers
 
@@ -671,7 +714,9 @@ node on Celestia mainnet, XRPL EVM testnet and Gno.land mainnet.
 
 The collector publishes the TCP-based list instead, and logs why, when the probe did not run or failed in that
 cycle, when half or more of the probes were `skipped`, or when the handshake list has fewer than 10 peers. The
-service is never left empty because of the probe.
+service is never left empty because of the probe. The fallback only replaces `peers.txt` and `peers.json`: the
+strict `peers_p2p.txt` is not affected, and `list_source` and `list_reason` in `peers.json` say which list was
+published.
 
 ### Not done yet
 
