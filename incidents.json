@@ -1,5 +1,18 @@
 [
   {
+  "id": "cosmos-mainnet-governance-proposal-1062-2026-11-30",
+  "date": "2026-11-30T00:00:00Z",
+  "incident_type": "governance_proposal",
+  "status": "active",
+  "chain": "Cosmos Hub",
+  "network": "mainnet",
+  "node_type": ["validator"],
+  "proposal_id": 1062,
+  "note": "Governance Proposal #1062 on Cosmos Hub mainnet: State-breaking software upgrade proposal for Gaia v29.2.0. Only prebuilt binaries are provided for this release. If passed, validators will be required to update the Cosmos Hub binary at the specified upgrade height. Cumulo voted Yes.",
+  "url": "https://cumulo.pro/services/cosmos/governance#proposal-1062",
+  "vote": "https://cumulo.pro/services/cosmos/search?q=146C6741FE632289568FD5B0C7E1DC67CDFB30F8EDBA8011DACEB5600CB23BB9"
+},
+  {
   "id": "seda-mainnet-governance-proposal-5-v1.0.9-2026-11-28",
   "date": "2026-11-28T00:00:00Z",
   "incident_type": "governance_proposal",
