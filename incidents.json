@@ -1,5 +1,15 @@
 [
   {
+  "id": "starknet-testnet-incident-chain-halt-region-migration-2026-11-30",
+  "date": "2026-11-30T09:43:00Z",
+  "incident_type": "incident",
+  "status": "completed",
+  "chain": "Starknet",
+  "network": "testnet",
+  "node_type": ["validator", "rpc"],
+  "note": "Starknet Sepolia testnet underwent a scheduled downtime announced by StarkWare for a region migration, initially planned for 2026-11-29 and postponed to 2026-11-30. Cumulo's endpoint monitor detected the chain halt at 09:43 UTC at block height 18,926,955, correctly identifying it as a network-wide halt (public RPCs stalled at the same height) rather than a node-side failure, and reported the chain as resumed at ~11:04 UTC after a total downtime of 1h 21m. Mainnet was not affected. Cumulo verified that all testnet nodes, public endpoints and attestation services resumed normal operation after the network restart."
+},
+  {
   "id": "cosmos-mainnet-governance-proposal-1062-2026-11-30",
   "date": "2026-11-30T00:00:00Z",
   "incident_type": "governance_proposal",
