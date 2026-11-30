@@ -1,5 +1,17 @@
 [
   {
+  "id": "xrplevm-mainnet-upgrade-v11.5.0-2026-11-30",
+  "date": "2026-11-30T00:00:00Z",
+  "incident_type": "upgrade",
+  "status": "completed",
+  "chain": "XRPL EVM",
+  "network": "mainnet",
+  "node_type": ["validator", "rpc", "snapshot", "archive"],
+  "client": "xrplevm node v11.5.0",
+  "note": "Cumulo successfully upgraded its XRPL EVM mainnet nodes to v11.5.0 at block height 8,844,600, following the passing of Proposal #40. The upgrade includes an update to Cosmos EVM. Upgrade applied across validator, RPC, snapshot, and archive nodes, all completed without incidents.",
+  "url": "https://github.com/xrplevm/node/releases/tag/v11.5.0"
+},
+  {
   "id": "starknet-testnet-incident-chain-halt-region-migration-2026-11-30",
   "date": "2026-11-30T09:43:00Z",
   "incident_type": "incident",
