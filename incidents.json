@@ -1,5 +1,17 @@
 [
  {
+  "id": "cosmos-hub-testnet-gaia-v29.2.0-upgrade-2026-12-01",
+  "date": "2026-12-01T14:19:12Z",
+  "incident_type": "upgrade",
+  "status": "completed",
+  "chain": "Cosmos Hub",
+  "network": "testnet",
+  "node_type": ["validator", "rpc"],
+  "client": "gaia v29.2.0",
+  "note": "Cumulo upgraded its Cosmos Hub testnet (provider) infrastructure to gaia v29.2.0. The upgrade was not governance-gated and was coordinated via the halt-height parameter in app.toml at block 20076700. Both Horcrux sentinel nodes and the RPC node were switched to the new binary, with halt-height reset to 0 after the upgrade. Nodes committed block 20076700 on v29.2.0 and resumed consensus.",
+  "url": "https://github.com/cosmos/gaia/releases/tag/v29.2.0"
+},
+ {
   "id": "cosmos-hub-mainnet-gaia-v29.2.0-emergency-upgrade-2026-12-01",
   "date": "2026-12-01T11:00:00Z",
   "incident_type": "upgrade",
