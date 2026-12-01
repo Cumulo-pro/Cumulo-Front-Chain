@@ -1,14 +1,14 @@
 [
-  {
-  "id": "cosmos-hub-mainnet-incident-emergency-chain-halt-2026-11-30",
-  "date": "2026-11-30T23:49:00Z",
-  "incident_type": "incident",
+ {
+  "id": "cosmos-hub-mainnet-gaia-v29.2.0-emergency-upgrade-2026-12-01",
+  "date": "2026-12-01T11:00:00Z",
+  "incident_type": "upgrade",
   "status": "completed",
   "chain": "Cosmos Hub",
   "network": "mainnet",
   "node_type": ["validator", "rpc", "snapshot"],
   "client": "gaia v29.2.0",
-  "note": "The Cosmos Hub was intentionally halted at block height 34,125,530 in response to a critical security vulnerability; the vulnerability was not exploited and all on-chain funds remained safe. Following Cosmos Labs instructions, Cumulo stopped its validator sentinel nodes and snapshot node, keeping its threshold signing (Horcrux) cosigners online for other chains while verifying that no Cosmos Hub signing requests were received. Cumulo then installed the emergency release gaia v29.2.0 (commit 50d8a63) on its validator, RPC, and snapshot nodes after verifying its SHA-256 checksum and GPG signature, backed up validator state, confirmed halt-height = 0, and kept the existing data directories intact. On December 1, 2026 at 11:00 UTC, after the official go-ahead, Cumulo restarted its nodes and resumed signing from block 34,125,531. The public RPC endpoint, the snapshot node, and its scheduled snapshot generation were restored once the chain resumed.",
+  "note": "Cumulo upgraded its Cosmos Hub mainnet nodes to the emergency release gaia v29.2.0 (commit 50d8a63), which replaced the previously scheduled v29.2.0 upgrade (Proposal #1062) following the emergency chain halt at block 34,125,530. The binary's SHA-256 checksum and GPG signature were verified before installation; validator state was backed up, existing data directories were kept intact, and halt-height was confirmed at 0. After the official go-ahead at 11:00 UTC, Cumulo restarted its validator, RPC, and snapshot nodes and resumed signing from block 34,125,531. All services verified and operational post-upgrade.",
   "url": "https://github.com/cosmos/gaia/releases/tag/v29.2.0"
 },
   {
