@@ -1,5 +1,18 @@
 [
  {
+  "id": "starknet-mainnet-governance-proposal-16-snip-45-2026-12-01",
+  "date": "2026-12-01T00:00:00Z",
+  "incident_type": "governance_proposal",
+  "status": "active",
+  "chain": "Starknet",
+  "network": "mainnet",
+  "node_type": ["validator"],
+  "proposal_number": 16,
+  "note": "Governance Proposal #16 on Starknet mainnet: SNIP-45, Staked STRK Vote Delegation to Validators. The proposal makes validators vote with their delegators' staked STRK by default. Delegators can take back their vote or redirect it with one transaction through an immutable on-chain registry. Cumulo took part in the forum discussion and voted YES.",
+  "url": "https://community.starknet.io/t/snip-45-staked-strk-vote-delegation-to-validators/116483",
+  "vote": "https://voyager.online/tx/0x132b88442c56d93b8da1f06f9282abf8be06e58198c4d1d15903f5b1c487c16"
+},
+ {
   "id": "cosmos-hub-testnet-gaia-v29.2.0-upgrade-2026-12-01",
   "date": "2026-12-01T14:19:12Z",
   "incident_type": "upgrade",
