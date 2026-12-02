@@ -1,5 +1,17 @@
 [
  {
+  "id": "gnoland-onyx-gnoland-v1.8.1-rc.1-upgrade-2026-12-02",
+  "date": "2026-12-02T13:55:00Z",
+  "incident_type": "upgrade",
+  "status": "completed",
+  "chain": "Gno.land",
+  "network": "testnet (Onyx)",
+  "node_type": ["validator", "rpc"],
+  "client": "gnoland v1.8.1-rc.1",
+  "note": "Cumulo upgraded its Gno.land Onyx testnet nodes from v1.8.0-rc.1 to gnoland v1.8.1-rc.1 as a rolling patch, with no chain halt or GovDAO proposal required. The release binary was verified against the published CHECKSUMS.txt and nodes were switched one at a time, with no configuration changes needed. Both the validator and the RPC node are fully synchronized on v1.8.1-rc.1 with healthy peer connectivity, and the validator resumed signing immediately after the restart.",
+  "url": "https://github.com/gnolang/gno/releases/tag/v1.8.1-rc.1"
+},
+ {
   "id": "starknet-mainnet-governance-proposal-16-snip-45-2026-12-01",
   "date": "2026-12-01T00:00:00Z",
   "incident_type": "governance_proposal",
