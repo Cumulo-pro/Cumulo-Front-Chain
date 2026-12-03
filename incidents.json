@@ -1,5 +1,17 @@
 [
  {
+  "id": "flop-testnet-deployment-observer-node-2026-12-03",
+  "date": "2026-12-03T06:08:00Z",
+  "incident_type": "deployment",
+  "status": "in_progress",
+  "chain": "FLOP Network",
+  "network": "testnet",
+  "node_type": ["validator"],
+  "client": "flop-core node-testnet v0.1.577 (1.1.0-4dd8afa11b2)",
+  "note": "Cumulo deployed a keyless observer node on FLOP Network testnet as part of its validator onboarding application. The node fully synchronized, the genesis hash and chain spec were verified, and two finalized (height, hash) pairs taken before and after a node restart were confirmed against the public RPC. No validator keys have been created and no join has been executed; the application is awaiting seat confirmation from Flop Labs.",
+  "url": "https://github.com/flop-labs/network/issues/2500"
+},
+ {
   "id": "gnoland-onyx-gnoland-v1.8.1-rc.1-upgrade-2026-12-02",
   "date": "2026-12-02T13:55:00Z",
   "incident_type": "upgrade",
