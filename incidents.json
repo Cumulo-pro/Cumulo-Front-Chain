@@ -1,5 +1,17 @@
 [
  {
+  "id": "dymension-mainnet-dymd-v4.0.3-upgrade-2026-12-03",
+  "date": "2026-12-03T15:06:00Z",
+  "incident_type": "upgrade",
+  "status": "completed",
+  "chain": "Dymension",
+  "network": "mainnet",
+  "node_type": ["validator", "rpc"],
+  "client": "dymd v4.0.3",
+  "note": "Cumulo upgraded its Dymension Hub mainnet nodes to dymd v4.0.3, a security release incorporating the Cosmos SDK / CometBFT December security fixes. The upgrade was performed as a rolling upgrade with no chain halt and no governance proposal, using the official binary release verified against the published sha256 checksum. The signing node and the RPC node were upgraded one at a time to preserve signing availability. Both nodes were verified on v4.0.3 (commit 6070235), fully synchronized and participating in consensus after the restart.",
+  "url": "https://github.com/dymensionxyz/dymension/releases/tag/v4.0.3"
+},
+ {
   "id": "flop-testnet-deployment-observer-node-2026-12-03",
   "date": "2026-12-03T06:08:00Z",
   "incident_type": "deployment",
