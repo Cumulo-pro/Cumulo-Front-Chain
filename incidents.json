@@ -1,5 +1,17 @@
 [
  {
+  "id": "gnoland-mainnet-gnoland-v1.8.1-upgrade-2026-12-04",
+  "date": "2026-12-04T08:15:00Z",
+  "incident_type": "upgrade",
+  "status": "completed",
+  "chain": "Gno.land",
+  "network": "mainnet",
+  "node_type": ["validator", "backup", "rpc"],
+  "client": "gnoland v1.8.1",
+  "note": "Cumulo upgraded its Gno.land mainnet (gnoland-1) nodes to gnoland v1.8.1 as part of a rolling upgrade, with no chain halt and no GovDAO proposal. The release hardens p2p, block sync, consensus, the remote signer, the VM and gnoweb, and adds a read-only bank/spendable query. The binary was built from source at the release tag and rolled out one node at a time: RPC node first, then the backup node, and the validator node last, with the binary staged in advance to keep the restart to a few seconds. All nodes were verified in sync on v1.8.1 and the validator resumed signing immediately.",
+  "url": "https://github.com/gnolang/gno/releases/tag/v1.8.1"
+},
+ {
   "id": "dymension-mainnet-dymd-v4.0.3-upgrade-2026-12-03",
   "date": "2026-12-03T15:06:00Z",
   "incident_type": "upgrade",
