@@ -1,5 +1,18 @@
 [
  {
+  "id": "cosmos-mainnet-governance-proposal-1063-2026-12-05",
+  "date": "2026-12-05T00:00:00Z",
+  "incident_type": "governance_proposal",
+  "status": "active",
+  "chain": "Cosmos Hub",
+  "network": "mainnet",
+  "node_type": ["validator"],
+  "proposal_id": 1063,
+  "note": "Governance Proposal #1063 on Cosmos Hub mainnet: Parameter change (Tokenomics proposal 1 of 4) updating the x/mint blocks_per_year parameter from 4,360,000 to 5,600,000 via MsgUpdateParams. The parameter was last updated in Proposal 30 (2020), and block times have since dropped to ~5.63 seconds, so the chain produces ~28% more blocks per year than assumed and mints ~12.8% annualized inflation instead of the 10% maximum approved in Proposal 848. The change restores issuance to that 10% maximum without altering inflation policy or requiring a software upgrade. All other mint parameters stay unchanged. The proposal also commits to revisiting the parameter at least once per year, backed by Cosmos Labs block-by-block monitoring that alerts on deviations above 5%. Cumulo voted Yes.",
+  "url": "https://cumulo.pro/services/cosmos/governance#proposal-1063",
+  "vote": "https://cumulo.pro/services/cosmos/search?q=ED04D4AAC037B9E64727D50CC0FBDF4469E17BF99B8DEEB278CC51D1006961D1"
+},
+ {
   "id": "gnoland-mainnet-gnoland-v1.8.1-upgrade-2026-12-04",
   "date": "2026-12-04T08:15:00Z",
   "incident_type": "upgrade",
