@@ -1,5 +1,17 @@
 [
  {
+  "id": "cosmos-mainnet-gaia-v29.2.1-upgrade-2026-12-07",
+  "date": "2026-12-07T00:00:00Z",
+  "incident_type": "upgrade",
+  "status": "completed",
+  "chain": "Cosmos Hub",
+  "network": "mainnet",
+  "node_type": ["validator", "rpc", "backup"],
+  "client": "gaia v29.2.1",
+  "note": "Cumulo upgraded its Cosmos Hub mainnet nodes to gaia v29.2.1, the public release of the private patch shipped in v29.2.0. This is a non-coordinated upgrade with no governance gate or specific block height requirement, so nodes running v29.2.0 can switch at any time. Cumulo performed the upgrade successfully and without incidents.",
+  "url": "https://github.com/cosmos/gaia/releases/tag/v29.2.1"
+},
+ {
   "id": "celestia-mocha-upgrade-celestia-node-v0.36.1-mocha-2026-12-07",
   "date": "2026-12-07T00:00:00Z",
   "incident_type": "upgrade",
