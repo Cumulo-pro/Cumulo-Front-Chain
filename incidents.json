@@ -1366,7 +1366,7 @@
   "id": "warden-mainnet-governance-proposal-6-2026-10-11",
   "date": "2026-10-11T00:00:00Z",
   "incident_type": "governance_proposal",
-  "status": "in_progress",
+  "status": "completed",
   "chain": "Warden",
   "network": "mainnet",
   "node_type": ["validator"],
