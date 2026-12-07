@@ -1,5 +1,17 @@
 [
  {
+  "id": "celestia-mocha-upgrade-celestia-node-v0.36.1-mocha-2026-12-07",
+  "date": "2026-12-07T00:00:00Z",
+  "incident_type": "upgrade",
+  "status": "completed",
+  "chain": "Celestia",
+  "network": "testnet (mocha)",
+  "node_type": ["bridge"],
+  "client": "celestia-node v0.36.1-mocha",
+  "note": "Cumulo upgraded its Celestia Mocha testnet bridge node to celestia-node v0.36.1-mocha. This release contains security and reliability fixes. Upgrade completed without incidents and the bridge node is fully operational.",
+  "url": "https://github.com/celestiaorg/celestia-node/releases/tag/v0.36.1-mocha"
+},
+ {
   "id": "cosmos-mainnet-governance-proposal-1063-2026-12-05",
   "date": "2026-12-05T00:00:00Z",
   "incident_type": "governance_proposal",
