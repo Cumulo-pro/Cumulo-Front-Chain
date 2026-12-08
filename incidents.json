@@ -1,5 +1,18 @@
 [
  {
+  "id": "cosmos-testnet-governance-proposal-337-2026-12-08",
+  "date": "2026-12-08T00:00:00Z",
+  "incident_type": "governance_proposal",
+  "status": "active",
+  "chain": "Cosmos Hub",
+  "network": "testnet",
+  "node_type": ["validator"],
+  "proposal_id": 337,
+  "note": "Governance Proposal #337 on Cosmos Hub testnet: Testnet Tuesday proposal to update the CosmWasm code upload access permission to AnyOfAddresses, restricting contract code uploads to a list of allowed addresses. Cumulo voted Yes.",
+  "url": "https://cumulo.pro/services/cosmos_testnet/governance#proposal-337",
+  "vote": "https://cumulo.pro/services/cosmos_testnet/search?q=FF76996872436399F60513C2A660899261E759F2F835E971248B14257D1B97D9"
+},
+ {
   "id": "flop-testnet-validator-deployment-2026-12-08",
   "date": "2026-12-08T00:00:00Z",
   "incident_type": "deployment",
