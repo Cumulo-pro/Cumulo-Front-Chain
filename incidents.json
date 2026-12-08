@@ -1,5 +1,17 @@
 [
  {
+  "id": "flop-testnet-validator-deployment-2026-12-08",
+  "date": "2026-12-08T00:00:00Z",
+  "incident_type": "deployment",
+  "status": "completed",
+  "chain": "FLOP",
+  "network": "testnet",
+  "node_type": ["validator"],
+  "client": ["flop-node v1.1.0", "flop-cli v0.10.8"],
+  "note": "Cumulo deployed a FLOP testnet validator after its seat was confirmed by the FLOP team. The validator completed the official join process, was funded through the network sponsorship program and has been promoted into the active validator set. The node is fully synchronized, well connected to peers and producing blocks.",
+  "url": "https://github.com/flop-labs/network/issues/2500"
+},
+ {
   "id": "cosmos-mainnet-gaia-v29.2.1-upgrade-2026-12-07",
   "date": "2026-12-07T00:00:00Z",
   "incident_type": "upgrade",
