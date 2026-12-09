@@ -1,5 +1,16 @@
 [
  {
+  "id": "genlayer-bradbury-phase3-validator-server-migration-2026-12-09",
+  "date": "2026-12-09T17:47:00Z",
+  "incident_type": "migration",
+  "status": "completed",
+  "chain": "GenLayer",
+  "network": "testnet (bradbury)",
+  "node_type": ["validator"],
+  "client": "genlayer-node v0.6.1",
+  "note": "Cumulo migrated its GenLayer Bradbury Phase 3 validator node (validator wallet 0x3AC937965764Dd5cD1d638a63CfDAb3eB4e8C264) running genlayer-node v0.6.1 (Docker) to a new, higher-capacity server. The node configuration was prepared on the new host in advance; the old node was then fully stopped before transferring the data directory with the operator keystore, so the same operator never ran on two nodes at once. After passing all doctor checks, the node returned healthy on the new server with telemetry reporting, and the validator remains primed for the current epoch and not banned. Total downtime was approximately 20 minutes."
+},
+ {
   "id": "cosmos-mainnet-governance-proposal-1064-2026-12-09",
   "date": "2026-12-09T00:00:00Z",
   "incident_type": "governance_proposal",
