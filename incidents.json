@@ -1,5 +1,16 @@
 [
  {
+  "id": "flop-testnet-validator-active-set-2026-12-08",
+  "date": "2026-12-08T00:00:00Z",
+  "incident_type": "deployment",
+  "status": "completed",
+  "chain": "FLOP Network",
+  "network": "testnet",
+  "node_type": ["validator"],
+  "note": "Cumulo deployed its FLOP Network testnet validator and it has entered the active validator set. The seat was confirmed by the FLOP team after host qualification and keyless observer verification, and the node joined through the official validator bundle 0.5.0-testnet.4 with sponsored stake. The validator (5D4RAt6qBifELiw1PGtEyKo9wwmndoZmBgru9u5AXYAXAhVL) is producing blocks and participating in finality, with its data availability endpoint registered on chain.",
+  "url": "https://github.com/flop-labs/network/issues/2500"
+},
+ {
   "id": "espresso-decaf-sequencer-0.7.2.1-upgrade-2026-12-09",
   "date": "2026-12-09T00:00:00Z",
   "incident_type": "upgrade",
