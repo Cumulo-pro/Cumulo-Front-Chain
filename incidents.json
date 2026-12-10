@@ -27,7 +27,7 @@
   "date": "2026-12-09T17:47:00Z",
   "incident_type": "migration",
   "status": "completed",
-  "chain": "GenLayer",
+  "chain": "Clarke",
   "network": "testnet (bradbury)",
   "node_type": ["validator"],
   "client": "genlayer-node v0.6.1",
