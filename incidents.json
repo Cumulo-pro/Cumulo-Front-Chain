@@ -1,5 +1,17 @@
 [
  {
+  "id": "gnoland-onyx-gnoland-v1.9.0-rc.2-upgrade-2026-12-14",
+  "date": "2026-12-14T19:14:00Z",
+  "incident_type": "upgrade",
+  "status": "completed",
+  "chain": "Gno.land",
+  "network": "testnet (Onyx)",
+  "node_type": ["validator", "rpc"],
+  "client": "gnoland v1.9.0-rc.2",
+  "note": "Cumulo upgraded its Gno.land Onyx testnet nodes from v1.8.1-rc.1 to gnoland v1.9.0-rc.2, a security release, following the coordinated chain halt at block 1861500 set by GovDAO. The halt height and minimum version were confirmed shortly before the halt (v1.9.0-rc.2 replacing the initially announced rc.1), and the release binary was verified against the published CHECKSUMS.txt, with halt_height kept at 0 in config.toml. The validator and RPC node were restarted on v1.9.0-rc.2 right after the halt; once the gno-core validator restarted the chain, the validator resumed signing and both nodes are fully synchronized.",
+  "url": "https://github.com/gnolang/gno/releases/tag/v1.9.0-rc.2"
+},
+ {
   "id": "cosmos-mainnet-governance-proposal-1065-2026-12-14",
   "date": "2026-12-14T00:00:00Z",
   "incident_type": "governance_proposal",
