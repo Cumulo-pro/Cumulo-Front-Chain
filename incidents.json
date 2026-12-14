@@ -1,5 +1,17 @@
 [
  {
+  "id": "flop-testnet-node-testnet-v0.1.713-upgrade-2026-12-14",
+  "date": "2026-12-14T15:51:00Z",
+  "incident_type": "upgrade",
+  "status": "completed",
+  "chain": "FLOP",
+  "network": "testnet",
+  "node_type": ["validator", "rpc"],
+  "client": "node-testnet v0.1.713",
+  "note": "Cumulo upgraded its FLOP testnet validator and public RPC node to node-testnet v0.1.713, following the FLOP Labs recommendation to reduce unnecessary peer bans and improve network stability. Only the node image was replaced, keeping the existing database, keys, DA services and pruning settings unchanged, with no resync or re-registration required. Post-upgrade checks confirmed the new version, correct genesis, connected peers, advancing finality and zero peer bans, and the validator resumed block production immediately.",
+  "url": "https://x.com/flop_labs/status/2132000775777972584"
+},
+ {
   "id": "cosmos-hub-testnet-sentry-migration-2026-12-14",
   "date": "2026-12-14T00:00:00Z",
   "incident_type": "infrastructure_migration",
