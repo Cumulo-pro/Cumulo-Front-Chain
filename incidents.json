@@ -1,5 +1,16 @@
 [
  {
+  "id": "cosmos-hub-testnet-sentry-migration-2026-12-14",
+  "date": "2026-12-14T00:00:00Z",
+  "incident_type": "infrastructure_migration",
+  "status": "completed",
+  "chain": "Cosmos Hub",
+  "network": "testnet",
+  "node_type": ["validator,sentry"],
+  "client": "gaia v29.2.0",
+  "note": "Cumulo migrated one of the two sentry nodes of its Cosmos Hub testnet validator to a new, higher-capacity server. The new node was restored from a recent snapshot, kept running for several days before the switch to confirm its stability, and configured with handshake-verified peers from Cumulo's own peer discovery service, plus direct links to Cumulo's other testnet nodes. It was then connected to the validator's threshold signing cluster, which kept signing through the second sentry during the switch. The previous node was decommissioned and monitoring was updated to the new server."
+}
+ {
   "id": "flop-testnet-validator-active-set-2026-12-08",
   "date": "2026-12-08T00:00:00Z",
   "incident_type": "deployment",
