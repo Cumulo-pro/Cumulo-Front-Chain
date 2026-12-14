@@ -1,5 +1,18 @@
 [
  {
+  "id": "cosmos-mainnet-governance-proposal-1065-2026-12-14",
+  "date": "2026-12-14T00:00:00Z",
+  "incident_type": "governance_proposal",
+  "status": "active",
+  "chain": "Cosmos Hub",
+  "network": "mainnet",
+  "node_type": ["validator"],
+  "proposal_id": 1065,
+  "note": "Governance Proposal #1065 on Cosmos Hub mainnet: Proposal to make CosmWasm code upload on the Cosmos Hub permissioned again. It argues that permissionless contract upload is the ecosystem's largest unmitigated security risk, citing two critical vulnerabilities in the CosmWasm stack over the last three months that were reachable by any funded account. The first could have allowed unlimited minting of ATOM and the second forced validators to halt the Hub. Neither was exploited. Cumulo voted Yes.",
+  "url": "https://cumulo.pro/services/cosmos/governance#proposal-1065",
+  "vote": "https://cumulo.pro/services/cosmos/search?q=11B34CEC3287D0EF7F704B8ED1B6104E840A93483099D1DAC7139C73570F211F"
+},
+ {
   "id": "flop-testnet-node-testnet-v0.1.713-upgrade-2026-12-14",
   "date": "2026-12-14T15:51:00Z",
   "incident_type": "upgrade",
