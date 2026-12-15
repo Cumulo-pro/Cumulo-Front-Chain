@@ -1,5 +1,17 @@
 [
  {
+  "id": "gnoland-mainnet-gnoland-v1.9.0-upgrade-2026-12-15",
+  "date": "2026-12-15T09:16:00Z",
+  "incident_type": "upgrade",
+  "status": "completed",
+  "chain": "Gno.land",
+  "network": "mainnet",
+  "node_type": ["validator", "backup", "rpc"],
+  "client": "gnoland v1.9.0",
+  "note": "Cumulo upgraded its Gno.land mainnet (gnoland-1) nodes to gnoland v1.9.0, a security release, as part of the coordinated halt at block 2300800 set by GovDAO proposal #22. The v1.9.0 binary was built from source at the release tag and staged ahead of time on every node. The nodes halted on v1.8.1 at the target height, and were then restarted on v1.9.0, validator node first, followed by the backup node and the mainnet RPC node. The chain resumed once more than 2/3 of the voting power was back, and the validator was verified signing blocks on v1.9.0 within minutes of the halt. All nodes are in sync and fully operational.",
+  "url": "https://github.com/gnolang/gno/releases/tag/v1.9.0"
+},
+ {
   "id": "dymension-blumbus-validator-decommission-2026-12-15",
   "date": "2026-12-15T09:38:00Z",
   "incident_type": "decommission",
