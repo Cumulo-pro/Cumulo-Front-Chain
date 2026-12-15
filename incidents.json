@@ -1,5 +1,31 @@
 [
  {
+  "id": "cosmos-testnet-governance-proposal-339-2026-12-15",
+  "date": "2026-12-15T00:00:00Z",
+  "incident_type": "governance_proposal",
+  "status": "active",
+  "chain": "Cosmos Hub",
+  "network": "testnet",
+  "node_type": ["validator"],
+  "proposal_id": 339,
+  "note": "Governance Proposal #339 on Cosmos Hub testnet: Testnet Tuesday parameter change proposal updating the mint module parameters to bring them closer to those of the Cosmos Hub mainnet. Cumulo voted Yes.",
+  "url": "https://cumulo.pro/services/cosmos_testnet/governance#proposal-339",
+  "vote": "https://cumulo.pro/services/cosmos_testnet/search?q=9ECD5BFF4613803767F852B29DF9F2ADE0179060DADEE89E8C11DCE738C2EDF4"
+},
+ {
+  "id": "cosmos-testnet-governance-proposal-338-2026-12-15",
+  "date": "2026-12-15T00:00:00Z",
+  "incident_type": "governance_proposal",
+  "status": "active",
+  "chain": "Cosmos Hub",
+  "network": "testnet",
+  "node_type": ["validator"],
+  "proposal_id": 338,
+  "note": "Governance Proposal #338 on Cosmos Hub testnet: Grants the address cosmos19ez7pe6nqv27atv7caer8df5mlx0rp2ruyp3x8 authz permission to execute /ibc.lightclients.wasm.v1.MsgStoreCode and /ibc.lightclients.wasm.v1.MsgMigrateContract on behalf of the gov module account for the IBC Eureka Ethereum light client. This is needed to upgrade the Ethereum (Sepolia) light client 08-wasm-262 to a build that supports the Gloas/Glamsterdam fork, which activated on Sepolia on 2026-10-06 and has stalled the client since. Same shape as proposals 249 and 261. Cumulo voted Yes.",
+  "url": "https://cumulo.pro/services/cosmos_testnet/governance#proposal-338",
+  "vote": "https://cumulo.pro/services/cosmos_testnet/search?q=2CE5D052B0C8292D865CA87D0EDA62139D01958F2D9BD6387F7D6C6D9BB146ED"
+},
+ {
   "id": "espresso-mainnet-host-outage-2026-12-15",
   "date": "2026-12-15T00:00:00Z",
   "incident_type": "incident",
