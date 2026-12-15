@@ -1,5 +1,16 @@
 [
  {
+  "id": "genlayer-clarke-validator-v0.6.1-deployment-2026-12-15",
+  "date": "2026-12-15T13:27:00Z",
+  "incident_type": "deployment",
+  "status": "completed",
+  "chain": "GenLayer",
+  "network": "testnet (clarke)",
+  "node_type": ["validator"],
+  "client": "genlayer-node v0.6.1",
+  "note": "Cumulo deployed a new validator node for GenLayer Testnet Clarke, the mainnet release candidate, running genlayer-node v0.6.1 (Docker) on a dedicated server. A new validator was registered on-chain (validator wallet 0xc6e6be7904724fadcc8244dc844ffce37ec2dd2d) with 43,000 GEN self-stake and a dedicated operator separate from the Bradbury validator, as both networks share the same chain. The node passed all doctor checks, completed initial sync and is reporting telemetry, and the validator identity was published on-chain. The stake activates at epoch 8 on 2026-12-16 13:08 UTC. The Bradbury Phase 3 validator remains running in parallel until it is decommissioned."
+},
+ {
   "id": "cosmos-testnet-governance-proposal-339-2026-12-15",
   "date": "2026-12-15T00:00:00Z",
   "incident_type": "governance_proposal",
