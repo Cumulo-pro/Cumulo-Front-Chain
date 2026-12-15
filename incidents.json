@@ -1,5 +1,16 @@
 [
  {
+  "id": "dymension-blumbus-validator-decommission-2026-12-15",
+  "date": "2026-12-15T09:38:00Z",
+  "incident_type": "decommission",
+  "status": "completed",
+  "chain": "Dymension",
+  "network": "testnet (Blumbus)",
+  "node_type": ["validator"],
+  "client": "dymd v4.0.0-rc05",
+  "note": "Cumulo decommissioned its Dymension Blumbus testnet (blumbus_111-1) validator, as the testnet has had no network upgrades in over a year. Because Cumulo held about 51% of the voting power in a two-validator active set, the exit was coordinated in advance with the other active operator to avoid halting the chain. Cumulo unbonded the full self-delegation of 50,001 DYM; the validator fell below the minimum self-delegation, was jailed and left the active set. Block production was verified to continue with the remaining validator before the node was stopped and disabled."
+},
+ {
   "id": "gnoland-onyx-gnoland-v1.9.0-rc.2-upgrade-2026-12-14",
   "date": "2026-12-14T19:14:00Z",
   "incident_type": "upgrade",
