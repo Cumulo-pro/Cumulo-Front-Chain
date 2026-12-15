@@ -1,5 +1,16 @@
 [
  {
+  "id": "espresso-mainnet-host-outage-2026-12-15",
+  "date": "2026-12-15T00:00:00Z",
+  "incident_type": "incident",
+  "status": "in_progress",
+  "chain": "Espresso",
+  "network": "mainnet",
+  "node_type": ["validator"],
+  "client": "espresso-sequencer 0.7.0.7",
+  "note": "The server running Cumulo's Espresso Mainnet validator went down on 2026-12-15 because of a failure on the hosting provider's side, whose cause is still under investigation by the provider. The validator stopped voting and proposing. As a precaution, Cumulo started a replacement node on separate infrastructure, synced from scratch from peers with the key file readable only by the container, and registered its P2P address on the StakeTable contract (TX: 0x64026b69924224a6280ab0ad0f3835ff6a62e9d568d5043fcc8577b27d0d6f9d). The original server came back online on its own at about 11:50 UTC and its node resumed voting and proposing with the database intact and about 90 cliquenet peers, so Cumulo re-registered the original P2P address (TX: 0x3e68979ae568d6a19263bf938ca5b203d998d8fc67c3ad9c6295e7e465753464). The replacement node is kept temporarily as a standby, without voting, until the outcome of the two registrations is confirmed. Missed proposals and votes during the downtime are not recoverable (about 34 of 49 proposal slots missed in epoch 941 at the time of recovery). Cumulo is monitoring peer count and voting on the original node over the next epochs."
+},
+ {
   "id": "gnoland-mainnet-gnoland-v1.9.0-upgrade-2026-12-15",
   "date": "2026-12-15T09:16:00Z",
   "incident_type": "upgrade",
