@@ -1,5 +1,17 @@
 [
  {
+  "id": "dymension-mainnet-dymd-v4.0.4-upgrade-2026-12-17",
+  "date": "2026-12-17T15:01:00Z",
+  "incident_type": "upgrade",
+  "status": "completed",
+  "chain": "Dymension",
+  "network": "mainnet",
+  "node_type": ["validator", "rpc"],
+  "client": "dymd v4.0.4",
+  "note": "Cumulo upgraded its Dymension Hub mainnet nodes to dymd v4.0.4, the security release addressing the issues behind the December 14 Hub exploit and the related issues found in the subsequent review. The upgrade was performed as a rolling upgrade with no chain halt and no software-upgrade proposal, ahead of the on-chain activation height for the new rules. Nodes were upgraded one at a time to preserve signing availability. All nodes were verified on v4.0.4 (commit 1e27c2e), in sync with the network and signing after the restart.",
+  "url": "https://github.com/dymensionxyz/dymension/releases/tag/v4.0.4"
+},
+ {
   "id": "genlayer-clarke-validator-v0.6.1-deployment-2026-12-15",
   "date": "2026-12-15T13:27:00Z",
   "incident_type": "deployment",
