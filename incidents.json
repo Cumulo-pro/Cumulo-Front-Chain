@@ -1,5 +1,18 @@
 [
  {
+  "id": "cosmos-testnet-governance-proposal-340-2026-12-18",
+  "date": "2026-12-18T00:00:00Z",
+  "incident_type": "governance_proposal",
+  "status": "active",
+  "chain": "Cosmos Hub",
+  "network": "testnet",
+  "node_type": ["validator"],
+  "proposal_id": 340,
+  "note": "Governance Proposal #340 on Cosmos Hub testnet: Follow-up to proposal 338 that updates the allowed relayers of the IBC Eureka Ethereum (Sepolia) light client 08-wasm-262. The client was migrated to a Gloas-capable build and is active again, but only allow-listed relayers may update it and the relayers now operated by Cosmos Labs Korea were not on the list. The proposal sets the allowed relayers to the existing seven addresses plus cosmos16y3386q422tt32a0uuuw7wnchw2s278hvcc7pe and cosmos1phh8v9dathq93prwv02vldka6xrpnvwjuujwd4. Cumulo voted Yes.",
+  "url": "https://cumulo.pro/services/cosmos_testnet/governance#proposal-340",
+  "vote": "https://cumulo.pro/services/cosmos_testnet/search?q=55BEBBDF0FED6AE5415153E149103A22C04BE206D1C496586B0B37BDFE1F5D1D"
+},
+ {
   "id": "flop-testnet-node-testnet-v0.1.790-upgrade-2026-12-18",
   "date": "2026-12-18T10:35:00Z",
   "incident_type": "upgrade",
