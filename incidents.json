@@ -1,5 +1,17 @@
 [
  {
+  "id": "flop-testnet-node-testnet-v0.1.790-upgrade-2026-12-18",
+  "date": "2026-12-18T10:35:00Z",
+  "incident_type": "upgrade",
+  "status": "completed",
+  "chain": "FLOP",
+  "network": "testnet",
+  "node_type": ["validator", "rpc"],
+  "client": "node-testnet v0.1.790",
+  "note": "Cumulo upgraded its FLOP testnet validator and public RPC node to node-testnet v0.1.790 (revision f3dd51e8469), following the FLOP Labs upgrade notice. The release adds the block-producer protocol, idle until the producer seat count is lowered, and caps the database write-ahead log. The validator node image was swapped in place, keeping the existing bundle, keys, data volumes and DA services unchanged. Post-upgrade checks confirmed the new version, correct genesis, connected peers, advancing finality and zero peer bans.",
+  "url": "https://docs.flop.network/testnet-validator-prep/#upgrade"
+},
+ {
   "id": "dymension-mainnet-governance-proposal-46-2026-12-18",
   "date": "2026-12-18T06:16:00Z",
   "incident_type": "governance_proposal",
