@@ -1,5 +1,18 @@
 [
  {
+  "id": "dymension-mainnet-governance-proposal-46-2026-12-18",
+  "date": "2026-12-18T06:16:00Z",
+  "incident_type": "governance_proposal",
+  "status": "active",
+  "chain": "Dymension",
+  "network": "mainnet",
+  "node_type": ["validator"],
+  "proposal_number": 46,
+  "note": "Governance Proposal #46 on Dymension Hub mainnet: Hub Recovery, Compensation and Pool Unwind. Following the December 14 Hub exploit, which drained approximately $379K in bridged tokens (USDC, USDT, WETH) from 786 Hub addresses without affecting DYM, staking or rollapp funds, the proposal requested approval of a recovery package: compensating every affected address through a claim website, funded with up to 65M DYM from the community treasury, and unwinding six damaged liquidity pools (#70, #2, #5, #65, #28, #9), with their remaining assets moved to the compensation address for pro rata claims by liquidity providers. Cumulo voted YES.",
+  "url": "https://forum.dymension.xyz/t/prop-46-hub-recovery-compensation-and-pool-unwind/4316",
+  "vote": "https://dymension.explorers.guru/transaction/5510DCB8CD17968BBD335AB4743DD861C723F4C9020206F2AB9CA48B7DCA8E73?height=25044550"
+},
+ {
   "id": "dymension-mainnet-dymd-v4.0.4-upgrade-2026-12-17",
   "date": "2026-12-17T15:01:00Z",
   "incident_type": "upgrade",
