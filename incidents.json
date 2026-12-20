@@ -1,5 +1,16 @@
 [
  {
+  "id": "xrplevm-mainnet-archive-rpc-infrastructure-migration-2026-12-20",
+  "date": "2026-12-20T00:00:00Z",
+  "incident_type": "infrastructure_migration",
+  "status": "completed",
+  "chain": "XRPL EVM",
+  "network": "mainnet",
+  "node_type": ["archive", "rpc", "snapshot"],
+  "client": "exrpd v11.5.0",
+  "note": "Cumulo migrated its XRPL EVM mainnet archive RPC node to a new server as part of an infrastructure consolidation. The node was restored from Cumulo's own archive snapshot with exrpd v11.5.0, its configuration was rebuilt on current defaults with the original operational settings, and full historical availability was verified before cutover. The public RPC, REST API, gRPC and JSON-RPC endpoints, together with the weekly archive snapshot service and its distribution endpoint, were moved to the new server with TLS certificates and monitoring updated accordingly. The cutover was completed without service interruption and the previous instance was decommissioned."
+},
+ {
   "id": "ibc-relayer-testnet-zenith-936486-infrastructure-migration-2026-12-20",
   "date": "2026-12-20T00:00:00Z",
   "incident_type": "infrastructure_migration",
