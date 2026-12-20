@@ -1,5 +1,16 @@
 [
  {
+  "id": "ibc-relayer-testnet-zenith-936486-infrastructure-migration-2026-12-20",
+  "date": "2026-12-20T00:00:00Z",
+  "incident_type": "infrastructure_migration",
+  "status": "completed",
+  "chain": "IBC Relayer",
+  "network": "testnet",
+  "node_type": ["relayer", "attestation"],
+  "note": "Cumulo redeployed its IBC v2 route between XRPL EVM Testnet and Zenith Testnet after Zenith Testnet moved to the official Canton TestNet on 16 December 2026 and changed its chain id from 936485 to 936486. A new ICS26 router (0x538c3b21e406bC9FeADdf4a4F88DEa51f72d6188) and CIT token (0x021FB7558389b1225EDB55306CDfaDa56C8483A1) were deployed on Zenith, and a new client pair (cli-1449000-936486) was created. The XRPL EVM contracts did not change. The hourly canary recorded the route as down from 17 December 13:47 UTC until 20 December 16:21 UTC. The metrics exporter was also corrected, because it assigned one Zenith attestor to the old chain id. Round trips are completing again in both directions, and both chains show 3 of 3 attestors active against a 2-of-3 threshold. The public dashboards and the repository documentation (version 2.4) now reflect the new chain.",
+  "url": "https://cumulo.pro/services/ibc/ibcv2"
+},
+ {
   "id": "cosmos-testnet-governance-proposal-340-2026-12-18",
   "date": "2026-12-18T00:00:00Z",
   "incident_type": "governance_proposal",
