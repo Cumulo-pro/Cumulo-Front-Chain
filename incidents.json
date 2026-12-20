@@ -14,7 +14,7 @@
   "id": "cosmos-testnet-governance-proposal-340-2026-12-18",
   "date": "2026-12-18T00:00:00Z",
   "incident_type": "governance_proposal",
-  "status": "active",
+  "status": "completed",
   "chain": "Cosmos Hub",
   "network": "testnet",
   "node_type": ["validator"],
