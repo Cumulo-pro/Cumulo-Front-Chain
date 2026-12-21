@@ -1,5 +1,16 @@
 [
  {
+  "id": "celestia-mocha-snapshot-node-infrastructure-migration-2026-12-21",
+  "date": "2026-12-21T00:00:00Z",
+  "incident_type": "infrastructure_migration",
+  "status": "completed",
+  "chain": "Celestia",
+  "network": "testnet (mocha)",
+  "node_type": ["snapshot"],
+  "client": "celestia-app v11.0.1-mocha",
+  "note": "Cumulo migrated its Celestia Mocha testnet snapshot node to a new server as part of an infrastructure consolidation. The node was rebuilt with celestia-app v11.0.1-mocha on a minimal-resource profile with aggressive pruning, no transaction indexing and capped CPU and memory, and was bootstrapped through state sync in about one minute. The scheduled snapshot generation, three times daily, and the twice-weekly state sync reset were moved to the new server, with the snapshot routine hardened to restart the node automatically on failure. The public snapshot endpoint, TLS certificate and monitoring were updated, the published pruned snapshot size dropped substantially, and the previous instance was decommissioned without service interruption."
+},
+ {
   "id": "xrplevm-mainnet-archive-rpc-infrastructure-migration-2026-12-20",
   "date": "2026-12-20T00:00:00Z",
   "incident_type": "infrastructure_migration",
