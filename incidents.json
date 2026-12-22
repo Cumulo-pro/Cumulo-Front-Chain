@@ -3491,6 +3491,18 @@
   "vote": "https://testnet.limonata.valopers.com/transactions/EAFA525FE91CCA273B3700E311949F6BA83C75BE26777CE7644D69F6CB5BC7A0"
 },
  {
+  "id": "gnoland-test13-incident-debug-log-disk-fill-2026-07-03",
+  "date": "2026-07-03T00:00:00Z",
+  "incident_type": "incident",
+  "status": "completed",
+  "chain": "Gnoland",
+  "network": "testnet (test13)",
+  "node_type": ["validator"],
+  "client": "gnoland chain/test13",
+  "note": "During a routine pre-upgrade check, Cumulo detected the host's system disk at 88% usage (1.5 TB of 1.8 TB), with about 1.3 TB of logs under /var/log. Root cause: `gnoland start` defaults `--log-level` to debug, so the Gno.land Test13 validator had been writing consensus, vote and peer events at debug level during normal operation, flooding syslog. Cumulo added `--log-level info` to the systemd service, truncated the active syslog and removed the rotated files, bringing disk usage down to 8%; the node was verified healthy and logging at INFO level. Since every operator running the default configuration was exposed to the same issue, Cumulo warned other operators in the Gno.land node operators channel and reported it upstream in gnolang/gno#5903, proposing to change the default log level from debug to info. As a follow-up, log levels and journald retention limits are now checked as part of every node deployment.",
+  "url": "https://github.com/gnolang/gno/issues/5903"
+},
+ {
   "id": "monad-testnet-upgrade-v0.15.0-2026-07-03",
   "date": "2026-07-03T00:00:00Z",
   "incident_type": "upgrade",
