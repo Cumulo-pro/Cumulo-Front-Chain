@@ -1,5 +1,17 @@
 [
  {
+  "id": "celestia-mainnet-upgrade-celestia-app-v11.0.3-fibre-2026-12-23",
+  "date": "2026-12-23T00:00:00Z",
+  "incident_type": "upgrade",
+  "status": "completed",
+  "chain": "Celestia",
+  "network": "mainnet",
+  "node_type": ["validator", "rpc", "consensus", "fibre"],
+  "client": ["celestia-app v11.0.3", "fibre v11.0.3"],
+  "note": "Cumulo upgraded its Celestia mainnet consensus nodes and Fibre to celestia-app v11.0.3. This release contains security hardening and dependency updates. Upgrade completed without incidents and all nodes are fully operational.",
+  "url": "https://github.com/celestiaorg/celestia-app/releases/tag/v11.0.3"
+},
+ {
   "id": "starknet-mainnet-governance-proposal-l1-consensus-finality-2026-12-23",
   "date": "2026-12-23T00:00:00Z",
   "incident_type": "governance_proposal",
