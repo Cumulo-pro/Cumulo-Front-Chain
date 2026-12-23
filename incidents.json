@@ -1,5 +1,16 @@
 [
  {
+  "id": "starknet-mainnet-governance-proposal-l1-consensus-finality-2026-12-23",
+  "date": "2026-12-23T00:00:00Z",
+  "incident_type": "governance_proposal",
+  "status": "active",
+  "chain": "Starknet",
+  "network": "mainnet",
+  "node_type": ["validator"],
+  "note": "Governance poll on Starknet: \"Do you support Starknet L1's approach to consensus and finality?\". The non-binding poll asks for the community's view on the design proposed for Starknet L1: proof-of-work secured through merged mining with Bitcoin, plus a finality rule under which final blocks cannot be reversed. Cumulo voted FOR with its staker address, supporting the direction of a simple design secured with Bitcoin's hashrate. Voting ends on 2026-12-29 at 15:35 UTC.",
+  "url": "https://governance.starknet.io/#/s:starknet.eth/proposal/0xe894b5f35717a8486f0368d232af711b1dbe266de192e3b246794182217fd3e5"
+},
+ {
   "id": "celestia-app-v11.0.3-mocha-upgrade-2026-12-22",
   "date": "2026-12-22T00:00:00Z",
   "incident_type": "upgrade",
