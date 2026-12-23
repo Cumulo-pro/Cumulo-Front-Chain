@@ -1311,7 +1311,7 @@
   "network": "testnet",
   "node_type": ["full_node"],
   "client": "monad-testnet v0.14.1",
-  "note": "Cumulo temporarily shut down its Monad testnet full node (full_Cumulo-1, 192.155.100.132) due to infrastructure restructuring. Services monad-bft, monad-execution and monad-rpc stopped and disabled via systemd. Node identity keystores (SECP + BLS), node.toml, .env and udev rules backed up and secured externally prior to shutdown. Node will be restored once infrastructure restructuring is complete."
+  "note": "Cumulo temporarily shut down its Monad testnet full node due to infrastructure restructuring. Services monad-bft, monad-execution and monad-rpc stopped and disabled via systemd. Node identity keystores (SECP + BLS), node.toml, .env and udev rules backed up and secured externally prior to shutdown. Node will be restored once infrastructure restructuring is complete."
 },
  {
   "id": "celestia-mainnet-upgrade-celestia-app-v10.5.0-2026-10-22",
@@ -2469,7 +2469,7 @@
   "network": "testnet (mocha-5)",
   "node_type": ["bridge"],
   "client": ["celestia-node v0.32.1-mocha"],
-  "note": "Cumulo decommissioned its Celestia Mocha-4 bridge node (celestia-node v0.31.3-mocha, peer ID 12D3KooWS1TN3cewUZ26z1r2Lt7iT6QjYr2qtFeJUXXa71nkwjCZ) on BigVelia14T-2 (92.204.168.57) ahead of the official mocha-4 network shutdown announced by the Celestia Foundation alongside the v0.32.1-mocha release, and replaced it with a freshly initialized bridge node on celestia-node v0.32.1-mocha against mocha-5 (new peer ID 12D3KooWRztCkLfqYLZRbDBcjgf6vm1yGcfDzWmfkbvUreEfS9j6). The old bridge's config, keyring, and binary were backed up locally before decommissioning. The new node uses a separate store, connects to Cumulo's own mocha-5 RPC/consensus node on the same host via gRPC (127.0.0.1:26673) instead of an external core endpoint, keeps the same P2P port (2121) and pruned storage mode as before, and reuses the existing systemd unit for monitoring continuity. Post-deployment verification confirmed header sync tracking the network head (~height 386198) with the service stable and no restart loop; DAS historical catch-up sampling was in progress and non-blocking.",
+  "note": "Cumulo decommissioned its Celestia Mocha-4 bridge node (celestia-node v0.31.3-mocha, peer ID 12D3KooWS1TN3cewUZ26z1r2Lt7iT6QjYr2qtFeJUXXa71nkwjCZ) ahead of the official mocha-4 network shutdown announced by the Celestia Foundation alongside the v0.32.1-mocha release, and replaced it with a freshly initialized bridge node on celestia-node v0.32.1-mocha against mocha-5 (new peer ID 12D3KooWRztCkLfqYLZRbDBcjgf6vm1yGcfDzWmfkbvUreEfS9j6). The old bridge's config, keyring, and binary were backed up locally before decommissioning. The new node uses a separate store, connects to Cumulo's own mocha-5 RPC/consensus node on the same host via gRPC (127.0.0.1:26673) instead of an external core endpoint, keeps the same P2P port (2121) and pruned storage mode as before, and reuses the existing systemd unit for monitoring continuity. Post-deployment verification confirmed header sync tracking the network head (~height 386198) with the service stable and no restart loop; DAS historical catch-up sampling was in progress and non-blocking.",
   "url": "https://github.com/celestiaorg/celestia-node/releases/tag/v0.32.1-mocha"
 },
   {
@@ -2517,7 +2517,7 @@
   "network": "mainnet",
   "node_type": ["validator"],
   "client": "espresso-sequencer 20260828",
-  "note": "Cumulo upgraded its Espresso Mainnet validator to sequencer version 20260828. This release stages the node for the fast (sub-second) finality protocol upgrade. As part of the upgrade, ESPRESSO_NODE_CLIQUENET_BIND_ADDRESS was added to the Docker Compose configuration (0.0.0.0:9977), complementing the x25519 key already present in the key file and the P2P address previously registered on the StakeTable contract (92.42.106.179:9977, TX 0xdf0d705a823fb47d254db5cc8ba47637857d749720534d81b551f6dcfb8624e4). Node verified operational post-upgrade: consensus_current_view tracking correctly and cliquenet peer tasks active."
+  "note": "Cumulo upgraded its Espresso Mainnet validator to sequencer version 20260828. This release stages the node for the fast (sub-second) finality protocol upgrade. As part of the upgrade, ESPRESSO_NODE_CLIQUENET_BIND_ADDRESS was added to the Docker Compose configuration (0.0.0.0:9977), complementing the x25519 key already present in the key file and the P2P address previously registered on the StakeTable contract, TX 0xdf0d705a823fb47d254db5cc8ba47637857d749720534d81b551f6dcfb8624e4). Node verified operational post-upgrade: consensus_current_view tracking correctly and cliquenet peer tasks active."
 },
   {
   "id": "starknet-mainnet-deployment-third-validator-2026-08-25",
@@ -2540,7 +2540,7 @@
   "network": "testnet (pearl)",
   "node_type": ["validator"],
   "client": "gnoland (chain/pearl)",
-  "note": "Cumulo deployed a new Gno.land Pearl testnet validator on VeliaMon-test (cumveliamon-t, 192.155.100.132), the successor network to Sapphire. The node replaced VeliaMon-test's former Sapphire backup role in-place, reusing the same ports (26656 P2P / 26657 RPC local). Binaries were compiled from the chain/pearl branch; the node synced immediately given Pearl's small genesis. The validator was registered on the r/gnops/valopers realm using the same operator address used since Test13 (g1mndkvypn3339m6yvkyutal5hk6m2yeqp5d52ly), with a newly generated consensus key for this node. Registration confirmed on-chain. The active Sapphire validator on Velia12 was left untouched and continues running independently, as Sapphire's sunset has not yet been announced.",
+  "note": "Cumulo deployed a new Gno.land Pearl testnet validator on VeliaMon-test, the successor network to Sapphire. The node replaced VeliaMon-test's former Sapphire backup role in-place, reusing the same ports (26656 P2P / 26657 RPC local). Binaries were compiled from the chain/pearl branch; the node synced immediately given Pearl's small genesis. The validator was registered on the r/gnops/valopers realm using the same operator address used since Test13 (g1mndkvypn3339m6yvkyutal5hk6m2yeqp5d52ly), with a newly generated consensus key for this node. Registration confirmed on-chain. The active Sapphire validator on Velia12 was left untouched and continues running independently, as Sapphire's sunset has not yet been announced.",
   "url": "https://pearl.testnets.gno.land/r/gnops/valopers:g1mndkvypn3339m6yvkyutal5hk6m2yeqp5d52ly"
 },
   {
@@ -2621,7 +2621,7 @@
   "network": "mainnet",
   "node_type": ["validator"],
   "client": "exrpd v10.2.0",
-  "note": "Cumulo upgraded its XRPL EVM mainnet validator (exrpd) on host host-148-72-167-173 to v10.2.0, which bundles xrplevm/evm v0.6.2-august-2026-hotfix-xrplevm.1 and resolves the security issue behind the earlier precautionary halt. The binary was manually replaced at ~/.exrpd/cosmovisor/current/bin/exrpd using the official release from github.com/xrplevm/node, published 2026-08-23. The service was re-enabled (systemctl enable) and started (systemctl start). 'No quorum' messages are expected until 12 of 17 validators are back online, at which point the chain resumes automatically.",
+  "note": "Cumulo upgraded its XRPL EVM mainnet validator (exrpd) on host to v10.2.0, which bundles xrplevm/evm v0.6.2-august-2026-hotfix-xrplevm.1 and resolves the security issue behind the earlier precautionary halt. The binary was manually replaced at ~/.exrpd/cosmovisor/current/bin/exrpd using the official release from github.com/xrplevm/node, published 2026-08-23. The service was re-enabled (systemctl enable) and started (systemctl start). 'No quorum' messages are expected until 12 of 17 validators are back online, at which point the chain resumes automatically.",
   "url": "https://github.com/xrplevm/node/releases/tag/v10.2.0"
 },
  {
@@ -2643,7 +2643,7 @@
   "chain": "XRPL EVM",
   "network": "mainnet",
   "node_type": ["validator"],
-  "note": "Cumulo performed a precautionary halt of its XRPL EVM mainnet validator (exrpd) on host host-148-72-167-173, in response to an upstream cosmos/evm security advisory being actively exploited on other networks. No evidence of exploitation on XRPL EVM has been observed. The service was stopped cleanly (systemctl stop exrpd) with all stores closed gracefully (blockstore, statestore, evidencestore, application.db, snapshots/metadata.db) and disabled (systemctl disable exrpd) to prevent auto-restart on reboot. Node will remain offline pending an official patched binary, version, and checksums from the maintainers before resuming; no self-directed restart or upgrade will be performed in the meantime."
+  "note": "Cumulo performed a precautionary halt of its XRPL EVM mainnet validator (exrpd) on host, in response to an upstream cosmos/evm security advisory being actively exploited on other networks. No evidence of exploitation on XRPL EVM has been observed. The service was stopped cleanly (systemctl stop exrpd) with all stores closed gracefully (blockstore, statestore, evidencestore, application.db, snapshots/metadata.db) and disabled (systemctl disable exrpd) to prevent auto-restart on reboot. Node will remain offline pending an official patched binary, version, and checksums from the maintainers before resuming; no self-directed restart or upgrade will be performed in the meantime."
 },
  {
   "id": "celestia-mocha-5-infrastructure-migration-services-2026-08-22",
@@ -2664,7 +2664,7 @@
   "chain": "Espresso",
   "network": "mainnet",
   "node_type": ["validator"],
-  "note": "Cumulo registered its x25519 public key and P2P address on the Espresso Mainnet stake table contract in preparation for the upcoming fast finality protocol upgrade. The x25519 keypair was generated using the espresso-node keygen tool and the private key was added to the node key file. The update-network-config transaction was submitted successfully via the staking-cli, registering x25519 key X25519_PK~_X2hkQIo4aUGm9K91rAaIL9dcs1C8kmboKzwFt-xf1-m and P2P address 92.42.106.179:9977. TCP port 9977 was opened in the firewall and exposed in the docker-compose configuration. The protocol upgrade is expected to go live in approximately 2 weeks.",
+  "note": "Cumulo registered its x25519 public key and P2P address on the Espresso Mainnet stake table contract in preparation for the upcoming fast finality protocol upgrade. The x25519 keypair was generated using the espresso-node keygen tool and the private key was added to the node key file. The update-network-config transaction was submitted successfully via the staking-cli, registering x25519 key X25519_PK~_X2hkQIo4aUGm9K91rAaIL9dcs1C8kmboKzwFt-xf1-m. TCP port 9977 was opened in the firewall and exposed in the docker-compose configuration. The protocol upgrade is expected to go live in approximately 2 weeks.",
   "url": "https://etherscan.io/tx/0xdf0d705a823fb47d254db5cc8ba47637857d749720534d81b551f6dcfb8624e4"
 },
  {
@@ -2676,7 +2676,7 @@
   "network": "testnet (mocha)",
   "node_type": ["validator"],
   "client": "celestia-app v9.0.6-mocha",
-  "note": "Cumulo migrated its Celestia infrastructure from the mocha-4 testnet to the new mocha-5 network, launched as a hardspoon of mocha-4 at block 13205115 under the new mocha-5 chain-id. The velia6 sentinel (173.201.36.182) was removed from the mocha-4 Horcrux threshold signing cluster (chainNodes reduced from 8 to 7, privval port 1234 closed via ufw) and repurposed as a standalone mocha-5 validator (moniker: Cumulo) signing locally without Horcrux. celestia-app v9.0.6-mocha was built from source on a clean host, and the node was synced after working around a scarcity of public peers on the newly launched network by discovering additional peers via /net_info on a synced third-party RPC. A MsgCreateValidator transaction was submitted and confirmed (operator address celestiavaloper16yv2p64nzps0lqcealnumrsqc2rcszkd0uzlp8, 20%/30%/1% commission, 1 TIA self-delegation), and the validator is now BOND_STATUS_BONDED. The mocha-4 validator cluster remains operational with its 7 remaining sentinels until the network's official shutdown on 2026-09-01.",
+  "note": "Cumulo migrated its Celestia infrastructure from the mocha-4 testnet to the new mocha-5 network, launched as a hardspoon of mocha-4 at block 13205115 under the new mocha-5 chain-id. The velia6 sentinel was removed from the mocha-4 Horcrux threshold signing cluster (chainNodes reduced from 8 to 7, privval port 1234 closed via ufw) and repurposed as a standalone mocha-5 validator (moniker: Cumulo) signing locally without Horcrux. celestia-app v9.0.6-mocha was built from source on a clean host, and the node was synced after working around a scarcity of public peers on the newly launched network by discovering additional peers via /net_info on a synced third-party RPC. A MsgCreateValidator transaction was submitted and confirmed (operator address celestiavaloper16yv2p64nzps0lqcealnumrsqc2rcszkd0uzlp8, 20%/30%/1% commission, 1 TIA self-delegation), and the validator is now BOND_STATUS_BONDED. The mocha-4 validator cluster remains operational with its 7 remaining sentinels until the network's official shutdown on 2026-09-01.",
   "url": "https://testnet.celestia.explorers.guru/validator/celestiavaloper16yv2p64nzps0lqcealnumrsqc2rcszkd0uzlp8"
 },
  {
@@ -2772,7 +2772,7 @@
   "network": "testnet (mocha)",
   "node_type": ["rpc"],
   "client": "celestia-app v9.0.4 (pebbledb)",
-  "note": "Cumulo scoped state-sync serving on its Celestia Mocha testnet RPC node (cumvelia14t-2, host-92-204-168-57). RPC endpoint (https://mocha.celestia.rpc.cumulo.me) and P2P node ID (bbdb266294c6e7b3f661dbcabdb4efaf0466c504) verified live and published to Cumulo-Front-Chain validators_testnet.json. Recommended app.toml settings prepared (snapshot-interval = 1000, snapshot-keep-recent = 2). Pending: confirmation that snapshot-interval was actually applied and restarted on the node, and external verification of P2P port 26656 reachability from outside Cumulo's network.",
+  "note": "Cumulo scoped state-sync serving on its Celestia Mocha testnet RPC node. RPC endpoint (https://mocha.celestia.rpc.cumulo.me) and P2P node ID (bbdb266294c6e7b3f661dbcabdb4efaf0466c504) verified live and published to Cumulo-Front-Chain validators_testnet.json. Recommended app.toml settings prepared (snapshot-interval = 1000, snapshot-keep-recent = 2). Pending: confirmation that snapshot-interval was actually applied and restarted on the node, and external verification of P2P port 26656 reachability from outside Cumulo's network.",
   "url": "https://cumulo.pro/services/celestia_mocha/state-sync"
 },
 {
@@ -3023,7 +3023,7 @@
   "network": "testnet (Decaf)",
   "node_type": ["validator"],
   "client": "sequencer v20260724",
-  "note": "Cumulo upgraded its Espresso Decaf testnet validator (0x4aeE5CfC464458B8B39D3E478D32dE936472320A) to sequencer v20260724, staging the node for the upcoming fast (sub-second) finality protocol upgrade. As part of the required pre-upgrade configuration, the three new environment variables were verified/added: ESPRESSO_NODE_PRIVATE_X25519_KEY was already correctly set in the node's key file, and ESPRESSO_NODE_CLIQUENET_BIND_ADDRESS (0.0.0.0:9977) and ESPRESSO_NODE_CLIQUENET_ADVERTISE_ADDRESS (92.204.168.57:9977) were added to the docker-compose configuration. The x25519 public key and P2P address were already registered on the Decaf stake table contract in a prior action. Post-upgrade, the container came up healthy on port 9977/tcp, reconnected to 34 libp2p peers within a minute, and consensus_current_view continued advancing normally.",
+  "note": "Cumulo upgraded its Espresso Decaf testnet validator (0x4aeE5CfC464458B8B39D3E478D32dE936472320A) to sequencer v20260724, staging the node for the upcoming fast (sub-second) finality protocol upgrade. As part of the required pre-upgrade configuration, the three new environment variables were verified/added: ESPRESSO_NODE_PRIVATE_X25519_KEY was already correctly set in the node's key file, and ESPRESSO_NODE_CLIQUENET_BIND_ADDRESS (0.0.0.0:9977) and ESPRESSO_NODE_CLIQUENET_ADVERTISE_ADDRESS were added to the docker-compose configuration. The x25519 public key and P2P address were already registered on the Decaf stake table contract in a prior action. Post-upgrade, the container came up healthy on port 9977/tcp, reconnected to 34 libp2p peers within a minute, and consensus_current_view continued advancing normally.",
   "url": "https://github.com/EspressoSystems/espresso-network/releases/tag/20260724"
 },
  {
@@ -3239,7 +3239,7 @@
   "network": "testnet (Decaf)",
   "node_type": ["validator"],
   "client": "sequencer:20260707",
-  "note": "Cumulo registered the new x25519 public key and P2P address for its Espresso Decaf testnet validator (0x4aeE5CfC464458B8B39D3E478D32dE936472320A), ahead of the network's upcoming sub-second finality upgrade and new P2P networking layer. A new x25519 keypair was generated and added to the node's key file, TCP port 9977 was opened at both the OS firewall and Docker port-mapping level (replacing the prior UDP-only libp2p setup), and external reachability was verified before submitting the on-chain update. The `update-network-config` transaction on the Sepolia stake table contract completed successfully, associating x25519 key `X25519_PK~D2ZjWYTvVYia1mkHxJ0-WcHxYVNMszrOl0eE0kolBXgZ` and P2P address `92.204.168.57:9977` with the validator. Per the network upgrade rules, the new address/key will not take effect until the next epoch change.",
+  "note": "Cumulo registered the new x25519 public key and P2P address for its Espresso Decaf testnet validator (0x4aeE5CfC464458B8B39D3E478D32dE936472320A), ahead of the network's upcoming sub-second finality upgrade and new P2P networking layer. A new x25519 keypair was generated and added to the node's key file, TCP port 9977 was opened at both the OS firewall and Docker port-mapping level (replacing the prior UDP-only libp2p setup), and external reachability was verified before submitting the on-chain update. The `update-network-config` transaction on the Sepolia stake table contract completed successfully, associating x25519 key `X25519_PK~D2ZjWYTvVYia1mkHxJ0-WcHxYVNMszrOl0eE0kolBXgZ` with the validator. Per the network upgrade rules, the new address/key will not take effect until the next epoch change.",
   "url": "https://sepolia.etherscan.io/tx/0xb4a21caeede338640e3099240e0c02d39acf9e80136233ca924f32ca8de4e29e"
 },
  {
@@ -3649,7 +3649,7 @@
   "network": "testnet (test13)",
   "node_type": ["validator"],
   "client": "gnoland chain/test13",
-  "note": "Cumulo deployed a validator node on the Gno.land Test13 testnet (chain ID: test-13) on server cumveliamon-t (192.155.100.132). The gnoland binary was compiled from the chain/test13 branch of the official monorepo, and the genesis file was downloaded and verified against the official SHA256 checksum. The node was fully configured via the gnoland CLI, the systemd service enabled and started, and the node reached full sync (catching_up: false) without incidents. The operator wallet was created and the Cumulo validator profile was registered on-chain in the r/gnops/valopers realm (operator address: g1mndkvypn3339m6yvkyutal5hk6m2yeqp5d52ly, TX height: 433989). The Discord onboarding process was initiated   /candidate-testnet and /submit-request commands were submitted successfully. Entry into the active validator set is pending GovDAO vote and Gno team review.",
+  "note": "Cumulo deployed a validator node on the Gno.land Test13 testnet (chain ID: test-13) on server. The gnoland binary was compiled from the chain/test13 branch of the official monorepo, and the genesis file was downloaded and verified against the official SHA256 checksum. The node was fully configured via the gnoland CLI, the systemd service enabled and started, and the node reached full sync (catching_up: false) without incidents. The operator wallet was created and the Cumulo validator profile was registered on-chain in the r/gnops/valopers realm (operator address: g1mndkvypn3339m6yvkyutal5hk6m2yeqp5d52ly, TX height: 433989). The Discord onboarding process was initiated   /candidate-testnet and /submit-request commands were submitted successfully. Entry into the active validator set is pending GovDAO vote and Gno team review.",
   "url": "https://test13.testnets.gno.land/r/gnops/valopers:g1mndkvypn3339m6yvkyutal5hk6m2yeqp5d52ly"
 },
  {
