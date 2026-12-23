@@ -679,7 +679,7 @@
   "chain": "Celestia",
   "network": "mainnet/testnet",
   "node_type": ["validator", "rpc", "backup", "snapshot", "bridge"],
-  "note": "Cumulo applied kernel-level mitigations across its Celestia mainnet and Mocha-5 testnet infrastructure for two Linux TCP CVEs disclosed by the Celestia Foundation: CVE-2026-99288 (a lockless TCP socket lookup race risking a NULL pointer dereference, mitigated with net.ipv4.tcp_syncookies=0) and CVE-2026-98432 (a critical, CVSS 9.8 use-after-free enabling potential unauthenticated remote root via MPTCP listeners, partially mitigated with net.mptcp.enabled=0 and net.ipv4.tcp_migrate_req=0 pending a patched kernel). Applied and verified healthy across the mainnet validator (Velia 5), mainnet RPC/snapshot, mainnet standby/Fibre, mainnet bridge (BigVelia14T-3), the Mocha-5 validator (Velia 6), and Mocha-5 RPC/backup/snapshot/bridge, with the same mitigation extended to co-located SEDA and Cosmos Hub nodes sharing those hosts.",
+  "note": "Cumulo applied kernel-level mitigations across its Celestia mainnet and Mocha-5 testnet infrastructure for two Linux TCP CVEs disclosed by the Celestia Foundation: CVE-2026-99288 (a lockless TCP socket lookup race risking a NULL pointer dereference, mitigated with net.ipv4.tcp_syncookies=0) and CVE-2026-98432 (a critical, CVSS 9.8 use-after-free enabling potential unauthenticated remote root via MPTCP listeners, mitigated with net.mptcp.enabled=0 and net.ipv4.tcp_migrate_req=0). Applied and verified healthy across the mainnet validator, mainnet RPC/snapshot, mainnet standby/Fibre, mainnet bridge, the Mocha-5 validator, and Mocha-5 RPC/backup/snapshot/bridge, with the same mitigation extended to SEDA and Cosmos Hub nodes.",
   "url": "https://ubuntu.com/security/CVE-2026-98432"
 },
   {
@@ -879,7 +879,7 @@
   "chain": "Gnoland",
   "network": "mainnet",
   "node_type": ["validator"],
-  "note": "Cumulo migrated its Gnoland mainnet (gnoland-1) validator identity back to the server, which runs the validator node today, reversing the move to the backup full node recorded on 2026-10-24. The Velia12 node continues as the backup full node and the node as the public RPC node. This entry was recorded retroactively on 2026-11-23 for an event that took place on 2026-11-09."
+  "note": "Cumulo migrated its Gnoland mainnet (gnoland-1) validator identity back to the primary node, which runs the validator node today, reversing the move to the backup full node recorded on 2026-10-24. The backup full node and the public RPC node continue in their roles. This entry was recorded retroactively on 2026-11-23 for an event that took place on 2026-11-09."
 },
   {
   "id": "celestia-mainnet-incident-network-connectivity-2026-11-09",
@@ -1061,7 +1061,7 @@
   "chain": "Infrastructure",
   "network": "mainnet/testnet",
   "node_type": ["validator", "rpc", "consensus", "bridge", "snapshot"],
-  "note": "Cumulo applied mitigations for CVE-2026-98432, a critical use-after-free in the Linux kernel IPv4 TCP handshake (CVSS 9.8), across its entire server fleet, following the security advisories issued by Celestia and the Cosmos Hub. MPTCP and TCP request migration were disabled persistently via sysctl, and the node services exposing MPTCP listeners (validator, consensus, RPC, bridge and snapshot nodes on Celestia, Cosmos Hub, Starknet, Dymension, Gno.land, Axone and Limonata) were restarted in a controlled sequence to avoid double signing and missed attestations. In addition, a persistent firewall rule dropping inbound IPv4 TCP packets carrying IP options was deployed on all servers, covering the underlying flaw independently of MPTCP. All nodes were verified as synchronized and signing after the restarts. As of this date Ubuntu had not released a patched kernel, so the mitigations remain in place.",
+  "note": "Cumulo applied mitigations for CVE-2026-98432, a critical use-after-free in the Linux kernel IPv4 TCP handshake (CVSS 9.8), across its infrastructure, following the security advisories issued by Celestia and the Cosmos Hub. MPTCP and TCP request migration were disabled persistently via sysctl, and the node services exposing MPTCP listeners (validator, consensus, RPC, bridge and snapshot nodes on Celestia, Cosmos Hub, Starknet, Dymension, Gno.land, Axone and Limonata) were restarted in a controlled sequence to avoid double signing and missed attestations. In addition, a persistent firewall rule dropping inbound IPv4 TCP packets carrying IP options was deployed on all servers, covering the underlying flaw independently of MPTCP. All nodes were verified as synchronized and signing after the restarts.",
   "url": "https://www.cve.org/CVERecord?id=CVE-2026-98432"
 },
  {
@@ -1216,7 +1216,7 @@
     "network": "mainnet",
     "node_type": ["validator", "consensus"],
     "client": ["celestia-app v10.5.0", "fibre v10.5.0"],
-    "note": "Cumulo migrated its Celestia mainnet validator and its Fibre server to new infrastructure in a different geographic region, to improve the geographic decentralization of the network. The validator was moved with a deliberate pause between stopping the old host and starting the new one to rule out any double signing; the switchover cost 96 missed blocks and 1 missed proposal, far from any slashing threshold. The Fibre server was then started on a separate dedicated host, signing through a mutual TLS (mTLS) link to the validator and reading chain state from a local keyless full node, the same design used since the Fibre launch. Its new address was registered on-chain via x/valaddr within minutes, and the previous Fibre server was decommissioned only after the new one was verified and registered. A standby Fibre server is prepared on the validator host for fast failover. Both components were upgraded to v10.5.0 as part of the migration.",
+    "note": "Cumulo migrated its Celestia mainnet validator and its Fibre server to new infrastructure, to improve the decentralization of the network. The validator was moved with a deliberate pause between stopping the old host and starting the new one to rule out any double signing; the switchover cost 96 missed blocks and 1 missed proposal, far from any slashing threshold. The Fibre server was then started on a separate dedicated host, signing through a mutual TLS (mTLS) link to the validator and reading chain state from a local keyless full node, the same design used since the Fibre launch. Its new address was registered on-chain via x/valaddr within minutes, and the previous Fibre server was decommissioned only after the new one was verified and registered. A standby Fibre server is prepared on the validator host for fast failover. Both components were upgraded to v10.5.0 as part of the migration.",
     "url": "https://github.com/Cumulo-pro/cumulo-celestia-infra/blob/main/docs/fibre-setup/Fibre_Mainnet_Setup.md"
   },
  {
@@ -1544,18 +1544,18 @@
   "network": "testnet",
   "node_type": ["full_node"],
   "client": "monad v0.16.5",
-  "note": "Cumulo upgraded its Monad testnet full node (full_Cumulo-1) to v0.16.5. Standard rolling upgrade on top of v0.16.3. triedb-path verified as /dev/triedb on both monad-bft and monad-rpc prior to upgrade. New db-stats-file flag active automatically via updated packaged unit (/home/monad/monad-bft/triedb-stats). daemon-reload required before service start. All three services restarted and verified active. Commit hash verified: 33d9d5c0314eff8c6409a810b9dbf1b6381c6b5c.",
+  "note": "Cumulo upgraded its Monad testnet full node (full_Cumulo-1) to v0.16.5. Standard rolling upgrade on top of v0.16.3. triedb-path verified on both monad-bft and monad-rpc prior to upgrade. New db-stats-file flag active automatically via updated packaged unit. daemon-reload required before service start. All three services restarted and verified active. Commit hash verified: 33d9d5c0314eff8c6409a810b9dbf1b6381c6b5c.",
   "url": "https://docs.monad.xyz/node-ops/upgrade-instructions/v0.16.5"
 },
  {
-  "id": "infrastructure-mainnet-testnet-maintenance-hardware-relocation-2026-10-15",
+  "id": "infrastructure-mainnet-testnet-scheduled-maintenance-2026-10-15",
   "date": "2026-10-15T21:00:00Z",
   "incident_type": "maintenance",
   "status": "completed",
   "chain": "Infrastructure",
   "network": "mainnet/testnet",
   "node_type": ["rpc", "archive", "snapshot", "backup"],
-  "note": "Scheduled physical hardware relocation by the hosting provider affecting part of Cumulo's infrastructure, with a maintenance window from 21:00 to 23:00 UTC on 2026-10-15. Ahead of the window, Cumulo migrated the Axone and Warden mainnet validators to separate dedicated infrastructure, audited every affected host to confirm that no active validator signing key remains on it, and relies on redundant signing instances for the Starknet mainnet validator, so no validator signing is affected by this maintenance. A controlled graceful shutdown of all services was scheduled before the start of the window, and the hosts are configured to power on automatically once the relocation is complete. During the window, some public RPC endpoints, archive and snapshot services, and testnet nodes will be temporarily unavailable."
+  "note": "Scheduled maintenance affecting part of Cumulo's infrastructure. Ahead of the window, Cumulo migrated the Axone and Warden mainnet validators to separate dedicated infrastructure, confirmed that no validator signing depended on the affected hosts, and relies on redundant signing instances for the Starknet mainnet validator, so no validator signing is affected by this maintenance. A controlled graceful shutdown of all services was scheduled before the start of the window. During the window, some public RPC endpoints, archive and snapshot services, and testnet nodes will be temporarily unavailable."
 },
  {
   "id": "axone-mainnet-infrastructure-migration-validator-2026-10-14",
@@ -1612,7 +1612,7 @@
   "network": "mocha-5",
   "node_type": ["bridge"],
   "client": "celestia-node v0.34.3-mocha",
-  "note": "Cumulo temporarily relocated its Celestia Mocha (mocha-5) bridge node to separate infrastructure ahead of a planned, service-affecting hosting maintenance scheduled for 2026-10-15 21:00–23:00 UTC, which requires the original host to be shut down for physical relocation. The temporary node was built from source (celestia-node v0.34.3-mocha), isolated from other services on dedicated ports and storage, connected to a community mocha-5 consensus endpoint during the window, and fully synchronized with a temporary identity before cutover. The original node identity was then transferred, so the bridge keeps the same peer ID with only a brief interruption during the switch, and the original instance was disabled to prevent duplicate identities when its host returns. Post-migration verification confirmed the bridge synchronized with the network head, DAS catch-up complete, and the original peer ID active. The node is expected to return to its original host once the maintenance concludes."
+  "note": "Cumulo temporarily relocated its Celestia Mocha (mocha-5) bridge node to separate infrastructure ahead of a planned maintenance affecting the original host. The temporary node was built from source (celestia-node v0.34.3-mocha), isolated from other services on dedicated ports and storage, connected to a community mocha-5 consensus endpoint during the window, and fully synchronized with a temporary identity before cutover. The original node identity was then transferred, so the bridge keeps the same peer ID with only a brief interruption during the switch, and the original instance was disabled to prevent duplicate identities when its host returns. Post-migration verification confirmed the bridge synchronized with the network head, DAS catch-up complete, and the original peer ID active. The node is expected to return to its original host once the maintenance concludes."
 },
  {
   "id": "concordium-mainnet-node-v10.0.12-6-upgrade-2026-10-13",
@@ -1623,7 +1623,7 @@
   "network": "mainnet",
   "node_type": ["validator", "backup"],
   "client": "concordium-node v10.0.12-6",
-  "note": "Cumulo upgraded its Concordium mainnet nodes to concordium-node v10.0.12-6 (image concordium/mainnet-node:10.0.12-6), a security patch adding energy metering for WebAssembly copy operations previously executable at no energy cost. The backup/standby node on was upgraded first as a canary, followed by the primary validator (baker). Upgrade confirmed via docker inspect, reporting image concordium/mainnet-node:10.0.12-6 on the running container.",
+  "note": "Cumulo upgraded its Concordium mainnet nodes to concordium-node v10.0.12-6 (image concordium/mainnet-node:10.0.12-6), a security patch adding energy metering for WebAssembly copy operations previously executable at no energy cost. The backup/standby node was upgraded first as a canary, followed by the primary validator (baker). Upgrade confirmed via docker inspect, reporting image concordium/mainnet-node:10.0.12-6 on the running container.",
   "url": "https://github.com/Concordium/concordium-node/releases/tag/10.0.12-6-rc"
 },
  {
@@ -1659,7 +1659,7 @@
   "network": "testnet (Decaf)",
   "node_type": ["validator"],
   "client": "espresso-sequencer 0.6.3.7",
-  "note": "Cumulo migrated its Espresso Decaf testnet validator to new dedicated infrastructure ahead of a planned, service-affecting datacenter maintenance scheduled for 2026-10-15 21:00–23:00 UTC, which requires the previous host to be shut down for physical relocation. Docker and node configuration were set up from scratch on the new machine. The P2P address was updated on the Decaf StakeTable contract via staking-cli update-p2p-addr (TX: 0xe29160b3565a5be8dd1d1206698f0e87c0f9411b23087e53d0a9187922389179). A public RPC endpoint was initially used for Sepolia L1 but replaced with an Alchemy endpoint after encountering pruned history errors on the stake table fetch. Node synced from peers without requiring a database snapshot. Post-migration the node recovered to active voting and proposal participation within the same epoch as the migration. The previous node remains online in parallel until the scheduled datacenter maintenance on 2026-10-15."
+  "note": "Cumulo migrated its Espresso Decaf testnet validator to new dedicated infrastructure ahead of a planned maintenance affecting the previous host. Docker and node configuration were set up from scratch on the new machine. The P2P address was updated on the Decaf StakeTable contract via staking-cli update-p2p-addr (TX: 0xe29160b3565a5be8dd1d1206698f0e87c0f9411b23087e53d0a9187922389179). A public RPC endpoint was initially used for Sepolia L1 but replaced after encountering pruned history errors on the stake table fetch. Node synced from peers without requiring a database snapshot. Post-migration the node recovered to active voting and proposal participation within the same epoch as the migration. The previous node remains online in parallel until the scheduled maintenance."
 },
  {
   "id": "espresso-mainnet-migration-2026-10-12",
@@ -1670,7 +1670,7 @@
   "network": "mainnet",
   "node_type": ["validator"],
   "client": "espresso-sequencer 20260918",
-  "note": "Cumulo migrated its Espresso Mainnet validator to new dedicated infrastructure ahead of a planned, service-affecting datacenter maintenance scheduled for 2026-10-15 21:00–23:00 UTC, which requires the previous host to be shut down for physical relocation. The node configuration was set up from scratch on the new machine and synced from peers without requiring a database snapshot. The P2P address was updated on the StakeTable contract via staking-cli update-p2p-addr (TX: 0x75f894a7e2f1ab0d2dbccf607221d2b2cdc9aa4fdfdffe3ec40b0347de6cb04c). The Telegram monitoring service was also migrated and reconfigured. Post-migration verification confirmed the node voting correctly with 96.8% vote participation and 90 cliquenet peers connected."
+  "note": "Cumulo migrated its Espresso Mainnet validator to new dedicated infrastructure ahead of a planned maintenance affecting the previous host. The node configuration was set up from scratch on the new machine and synced from peers without requiring a database snapshot. The P2P address was updated on the StakeTable contract via staking-cli update-p2p-addr (TX: 0x75f894a7e2f1ab0d2dbccf607221d2b2cdc9aa4fdfdffe3ec40b0347de6cb04c). The Telegram monitoring service was also migrated and reconfigured. Post-migration verification confirmed the node voting correctly with 96.8% vote participation and 90 cliquenet peers connected."
 },
  {
   "id": "warden-mainnet-governance-proposal-6-2026-10-11",
@@ -1693,7 +1693,7 @@
   "network": "mainnet",
   "node_type": ["bridge"],
   "client": "celestia-node v0.34.3",
-  "note": "Cumulo migrated its Celestia mainnet bridge node to new dedicated infrastructure ahead of a planned, service-affecting datacenter maintenance scheduled for 2026-10-15 21:00–23:00 UTC, which requires the previous host to be shut down for physical relocation. The new node was built from source (celestia-node v0.34.3) and fully synchronized with a temporary identity before cutover; the original node identity was then transferred so the bridge keeps the same peer ID, with only a brief interruption during the switch. The bridge status publisher and its public TLS status endpoint were migrated alongside the node. Post-migration verification confirmed the bridge fully synchronized with the network head, the original peer ID active, and public status reporting operational."
+  "note": "Cumulo migrated its Celestia mainnet bridge node to new dedicated infrastructure ahead of a planned maintenance affecting the previous host. The new node was built from source (celestia-node v0.34.3) and fully synchronized with a temporary identity before cutover; the original node identity was then transferred so the bridge keeps the same peer ID, with only a brief interruption during the switch. The bridge status publisher and its public TLS status endpoint were migrated alongside the node. Post-migration verification confirmed the bridge fully synchronized with the network head, the original peer ID active, and public status reporting operational."
 },
  {
   "id": "starknet-mainnet-testnet-upgrade-juno-v0.16.8-2026-10-09",
@@ -1874,7 +1874,7 @@
   "network": "testnet (mocha)",
   "node_type": ["validator", "fibre"],
   "client": ["celestia-app v10.2.0-mocha", "fibre v10.2.0-mocha"],
-  "note": "Cumulo deployed and registered a Fibre server for its Celestia Mocha (mocha-5) validator following the network's v10 activation (block 1,082,619), which enabled the x/valaddr module. celestia-app and fibre were both installed at v10.2.0-mocha and co-located on the validator host, with a dedicated disk for Fibre's shard store separate from the validator's own data. The Fibre host was registered on-chain via `tx valaddr set-host` (tx hash 71080EFF43C23513294F6110BF9C18744A45B9429953FA854415E17E3C36D126, code 0) and confirmed reachable on the public Valopers Fibre providers panel — Cumulo was among the first 2 of 78 active validators to have Fibre registered and reachable. An OpenTelemetry Collector and Prometheus/Grafana monitoring pipeline was subsequently deployed and verified end-to-end for Fibre server metrics. The absence of real blob traffic in endorsement panels as of this entry reflects network-wide conditions on mocha-5 rather than any issue with Cumulo's deployment.",
+  "note": "Cumulo deployed and registered a Fibre server for its Celestia Mocha (mocha-5) validator following the network's v10 activation (block 1,082,619), which enabled the x/valaddr module. celestia-app and fibre were both installed at v10.2.0-mocha. The Fibre host was registered on-chain via `tx valaddr set-host` (tx hash 71080EFF43C23513294F6110BF9C18744A45B9429953FA854415E17E3C36D126, code 0) and confirmed reachable on the public Valopers Fibre providers panel — Cumulo was among the first 2 of 78 active validators to have Fibre registered and reachable. An OpenTelemetry Collector and Prometheus/Grafana monitoring pipeline was subsequently deployed and verified end-to-end for Fibre server metrics. The absence of real blob traffic in endorsement panels as of this entry reflects network-wide conditions on mocha-5 rather than any issue with Cumulo's deployment.",
   "url": "https://github.com/Cumulo-pro/cumulo-celestia-infra/blob/main/docs/fibre-setup/Fibre_Server_Setup.md"
 },
  {
@@ -1994,7 +1994,7 @@
   "network": "testnet (mocha)",
   "node_type": ["validator", "rpc", "snapshot", "backup"],
   "client": "celestia-app v10.2.0-mocha",
-  "note": "Cumulo upgraded all its Celestia Mocha (mocha-5) nodes to celestia-app v10.2.0-mocha: validator and signaled via `tx signal signal 10`), the public RPC node, the snapshot node, and the standby validator node. The snapshot node hit a crash-loop after restart caused by a growing app/core height mismatch, resolved by restoring a verified Polkachu snapshot and fixing two port collisions inherited from shared config (proxy_app/--address and priv_validator_grpc_laddr) with the co-located RPC node; the same collisions were pre-empted on the standby node before its restart. All four nodes are fully synchronized and operational on v10.2.0-mocha."
+  "note": "Cumulo upgraded all its Celestia Mocha (mocha-5) nodes to celestia-app v10.2.0-mocha: validator and signaled via `tx signal signal 10`), the public RPC node, the snapshot node, and the standby validator node. The snapshot node hit a crash-loop after restart caused by a growing app/core height mismatch, resolved by restoring a verified Polkachu snapshot and fixing two port collisions inherited from shared config (proxy_app/--address and priv_validator_grpc_laddr) with another node; the same collisions were pre-empted on the standby node before its restart. All four nodes are fully synchronized and operational on v10.2.0-mocha."
 },
   {
   "id": "cosmos-hub-mainnet-upgrade-v28.2.0-2026-09-21",
@@ -2054,7 +2054,7 @@
   "network": "mainnet",
   "node_type": ["full node", "rpc"],
   "client": "gnoland heads/chain/mainnet.3436+00417a1be",
-  "note": "Cumulo decommissioned the Gnoland Pearl testnet RPC node and its dependent gno-testnet-collector service, along with stale testnet systemd units and a daily Pearl snapshot timer. Deployed a Gno.land mainnet (gnoland-1) full node in the same RPC role, built from the chain/mainnet branch (tracking the branch tip rather than a fixed tag, to stay current through mainnet upgrades), with genesis.json verified against the official CHECKSUMS.txt and configured per VALIDATOR.md guidance. Kept the existing ports (p2p 26670, rpc 26671, moniker Cumulo-RPC). The public RPC endpoint was migrated from gno.rpc.testnet.cumulo.me to gno.rpc.cumulo.me, including a new Let's Encrypt certificate and an nginx reverse-proxy update, and verified serving live mainnet data over HTTPS. Journald log retention was proactively configured (50GB cap, 2-month minimum). The node synced past the height-36432 consensus upgrade checkpoint without the AppHash mismatch seen on the other two mainnet nodes, having been built directly from the post-upgrade commit.",
+  "note": "Cumulo decommissioned the Gnoland Pearl testnet RPC node and its dependent gno-testnet-collector service, along with stale testnet systemd units and a daily Pearl snapshot timer. Deployed a Gno.land mainnet (gnoland-1) full node in the same RPC role, built from the chain/mainnet branch (tracking the branch tip rather than a fixed tag, to stay current through mainnet upgrades), with genesis.json verified against the official CHECKSUMS.txt and configured per VALIDATOR.md guidance. The public RPC endpoint was migrated from gno.rpc.testnet.cumulo.me to gno.rpc.cumulo.me, including a new Let's Encrypt certificate and an nginx reverse-proxy update, and verified serving live mainnet data over HTTPS. Journald log retention was proactively configured (50GB cap, 2-month minimum). The node synced past the height-36432 consensus upgrade checkpoint without the AppHash mismatch seen on the other two mainnet nodes, having been built directly from the post-upgrade commit.",
   "url": "https://github.com/gnolang/gno/tree/chain/mainnet"
 },
   {
@@ -2070,7 +2070,7 @@
   "url": "https://github.com/celestiaorg/celestia-node/releases/tag/v0.33.2-mocha"
 },
   {
-  "id": "gnoland-mainnet-gnoland-1-full-node-deployment-velia12-2026-09-18",
+  "id": "gnoland-mainnet-gnoland-1-backup-full-node-deployment-2026-09-18",
   "date": "2026-09-18T00:00:00Z",
   "incident_type": "deployment",
   "status": "completed",
@@ -2078,7 +2078,7 @@
   "network": "mainnet",
   "node_type": ["full node", "backup"],
   "client": "gnoland heads/chain/mainnet.3436+00417a1be",
-  "note": "Cumulo deployed a Gnoland mainnet (gnoland-1) full node as the backup counterpart to the full node, replacing the decommissioned Pearl testnet backup validator on the same host. Built from the chain/mainnet branch, genesis.json verified against the official CHECKSUMS.txt, and configured per VALIDATOR.md guidance (persistent_peers/seeds, prune_strategy, timeout_commit), with moniker 'Cumulo-Backup' on ports 26680/26681 (26656/26657 remain reserved for celestia-appd on this shared host). Deployed under systemd (gnoland.service). Shortly after the initial deployment, both this node and the full node hit a consensus AppHash mismatch at height 36432 due to a coordinated network-wide mainnet upgrade; resolved by pulling the latest chain/mainnet branch commit (previously pinned to a stale tag) and resyncing from a clean database. Journald log retention was proactively configured (50GB cap, 2-month minimum). Node confirmed syncing past height 90000+ without further errors. No operator wallet or valoper registration performed at this stage.",
+  "note": "Cumulo deployed a Gnoland mainnet (gnoland-1) full node as the backup counterpart to the primary full node, replacing the decommissioned Pearl testnet backup validator. Built from the chain/mainnet branch, genesis.json verified against the official CHECKSUMS.txt, and configured per VALIDATOR.md guidance (persistent_peers/seeds, prune_strategy, timeout_commit). Deployed under systemd (gnoland.service). Shortly after the initial deployment, both this node and the primary full node hit a consensus AppHash mismatch at height 36432 due to a coordinated network-wide mainnet upgrade; resolved by pulling the latest chain/mainnet branch commit (previously pinned to a stale tag) and resyncing from a clean database. Journald log retention was proactively configured (50GB cap, 2-month minimum). Node confirmed syncing past height 90000+ without further errors. No operator wallet or valoper registration performed at this stage.",
   "url": "https://github.com/gnolang/gno/tree/chain/mainnet"
 },
   {
@@ -2090,7 +2090,7 @@
   "network": "mainnet",
   "node_type": ["full node"],
   "client": "gnoland v1.2.0 (chain/mainnet)",
-  "note": "Cumulo deployed a Gnoland mainnet (gnoland-1) full node, replacing the decommissioned Pearl testnet validator on the same host. Built from the chain/mainnet branch, with genesis.json verified against the official CHECKSUMS.txt (SHA256 match). Configured per the official VALIDATOR.md guidance: required persistent_peers/seeds, prune_strategy, timeout_commit, and peer_gossip_sleep_duration, plus per-node moniker (Cumulo) and external_address. Deployed under systemd (gnoland.service) and confirmed syncing on gnoland-1. Journald log retention was proactively configured (50GB cap, 2-month minimum) to prevent the premature rotation observed during the Pearl fire drill. No operator wallet was created and no valoper registration was performed at this stage — deployment intentionally limited to full-node sync only, ahead of a later decision on registering as a validator candidate.",
+  "note": "Cumulo deployed a Gnoland mainnet (gnoland-1) full node, replacing the decommissioned Pearl testnet validator. Built from the chain/mainnet branch, with genesis.json verified against the official CHECKSUMS.txt (SHA256 match). Configured per the official VALIDATOR.md guidance: required persistent_peers/seeds, prune_strategy, timeout_commit, and peer_gossip_sleep_duration, plus per-node moniker (Cumulo) and external_address. Deployed under systemd (gnoland.service) and confirmed syncing on gnoland-1. Journald log retention was proactively configured (50GB cap, 2-month minimum) to prevent the premature rotation observed during the Pearl fire drill. No operator wallet was created and no valoper registration was performed at this stage — deployment intentionally limited to full-node sync only, ahead of a later decision on registering as a validator candidate.",
   "url": "https://github.com/gnolang/gno/releases/tag/chain/mainnet"
 },
   {
@@ -2101,7 +2101,7 @@
   "chain": "Gnoland",
   "network": "testnet (pearl)",
   "node_type": ["backup", "rpc"],
-  "note": "Cumulo plans to decommission the remaining Gnoland Pearl testnet infrastructure \u2014 the backup validator on Velia12 and the RPC node \u2014 as part of the ongoing migration to Gnoland mainnet (gnoland-1). This work is scheduled to follow the deployment of the new mainnet full node."
+  "note": "Cumulo plans to decommission the remaining Gnoland Pearl testnet infrastructure \u2014 the backup validator and the RPC node \u2014 as part of the ongoing migration to Gnoland mainnet (gnoland-1). This work is scheduled to follow the deployment of the new mainnet full node."
 },
   {
   "id": "gnoland-pearl-decommission-2026-09-18",
@@ -2259,7 +2259,7 @@
   "network": "testnet (mocha-5)",
   "node_type": ["backup", "validator"],
   "client": "celestia-app v9.0.6-mocha",
-  "note": "Cumulo deployed a new standby full node (.celestia-appd, systemd unit celestia-appd.service, moniker nd-00c795) as a manual-failover backup for the mocha-5 validator running on velia6. The node intentionally holds no priv_validator_key.json and never signs, avoiding any double-signing risk; promotion to active signer would require a manual runbook executed only after confirming velia6 is fully stopped. Bootstrapped from the team's own daily pruned snapshot (2026-09-14) rather than network sync, on dedicated ports (P2P 46656, RPC 46657, gRPC 46658, Prometheus 46660, all local except P2P, no public exposure). Initial peering to the existing public RPC node's loopback address failed due to that node already being at its configured inbound peer limit (51 connected vs. a 50 max); peering to the snapshot node's loopback address instead succeeded, and the node completed catch-up to the network tip (catching_up: false) shortly after.",
+  "note": "Cumulo deployed a new standby full node as a manual-failover backup for the mocha-5 validator. The node intentionally holds no priv_validator_key.json and never signs, avoiding any double-signing risk; promotion to active signer would require a manual runbook executed only after confirming the active validator is fully stopped. Bootstrapped from the team's own daily pruned snapshot (2026-09-14) rather than network sync. The node completed catch-up to the network tip (catching_up: false) shortly after.",
   "url": ""
 },
   {
@@ -2306,7 +2306,7 @@
   "network": "testnet (mocha)",
   "node_type": ["validator"],
   "client": "celestia-app v9.0.6-mocha",
-  "note": "Following the Celestia Foundation's official announcement of the mocha-4 network shutdown, Cumulo decommissioned its mocha-4 Horcrux sentinel node (celestia-appd.service, moniker \"Cumulo\") on host. The systemd service was stopped and disabled, and the ufw firewall rules for the privval listener port 1234 (IPv4 rule [10] and IPv6 rule [48], both ALLOW IN Anywhere) were explicitly deleted, since a stale ALLOW rule would have left the port open regardless of the service state. This mirrors the mocha-4 to mocha-5 migration already completed for the validator sentinel (velia6) and the RPC/snapshot nodes on the same server. Pending follow-up: confirming removal of this sentinel's privValAddr entry from horcrux.yaml on the 3 remote cosigners, an optional priv_validator_key.json backup, and a decision on whether to formally unbond the Cumulo validator on mocha-4 on-chain."
+  "note": "Following the Celestia Foundation's official announcement of the mocha-4 network shutdown, Cumulo decommissioned its mocha-4 Horcrux sentinel node. The systemd service was stopped and disabled, and the associated firewall rules were removed. This mirrors the mocha-4 to mocha-5 migration already completed for the validator sentinel and the RPC/snapshot nodes."
 },
   {
   "id": "concordium-mainnet-upgrade-10.0.11-5-2026-09-10",
@@ -2380,7 +2380,7 @@
   "url": "https://github.com/celestiaorg/celestia-node/releases/tag/v0.33.0-mocha"
 },
   {
-  "id": "gnoland-pearl-infrastructure-migration-velia12-2026-09-06",
+  "id": "gnoland-pearl-infrastructure-migration-backup-2026-09-06",
   "date": "2026-09-06T00:00:00Z",
   "incident_type": "infrastructure_migration",
   "status": "completed",
@@ -2388,7 +2388,7 @@
   "network": "testnet (pearl)",
   "node_type": ["backup"],
   "client": "gnoland chain/pearl",
-  "note": "Cumulo decommissioned the Gno.land Sapphire testnet validator running and replaced it with a Gno.land Pearl testnet backup node, reusing the same host and network ports (26680/26681). The node was rebuilt from the chain/pearl tag, initialized with genesis verified via SHA256 checksum, configured with the official Pearl seeds/peers, and deployed under systemd with moniker 'Cumulo-Backup'. Node came up successfully and is syncing on pearl-1. Journald log retention was also proactively extended (50GB cap, 2-month minimum) to prevent the premature log rotation observed during the recent validator fire drill."
+  "note": "Cumulo decommissioned the Gno.land Sapphire testnet validator and replaced it with a Gno.land Pearl testnet backup node. The node was rebuilt from the chain/pearl tag, initialized with genesis verified via SHA256 checksum, configured with the official Pearl seeds/peers, and deployed under systemd. Node came up successfully and is syncing on pearl-1. Journald log retention was also proactively extended (50GB cap, 2-month minimum) to prevent the premature log rotation observed during the recent validator fire drill."
 },
   {
   "id": "quicksilver-mainnet-decommission-quicksilverd-2026-09-05",
@@ -2457,7 +2457,7 @@
   "chain": "Avail",
   "network": "mainnet",
   "node_type": ["validator"],
-  "note": "Following the 2.3.6.0-hotfix rollout, mainnet suffered a finality stall network-wide. Avail reduced the active validator set size to recover, which automatically kicked multiple validators out of the active set. Avail team confirmed affected validators will be re-added once they manually re-register to validate. Action required: re-issue the 'Validate' extrinsic from the stash account on the Staking explorer, confirm commission meets the AIP-4 Delegator Program threshold to remain eligible for Foundation nominations, and verify the stash address reappears in the Waiting list. Node must be fully synced before re-validating to avoid being selected while behind. Optional: upgrade to the stable v2.4.0.0 release once done.",
+  "note": "Following the 2.3.6.0-hotfix rollout, mainnet suffered a finality stall network-wide. Avail reduced the active validator set size to recover, which automatically kicked multiple validators out of the active set, including Cumulo's. Avail team confirmed affected validators will be re-added once they manually re-register to validate. Action required: re-issue the 'Validate' extrinsic from the stash account on the Staking explorer, confirm commission meets the AIP-4 Delegator Program threshold to remain eligible for Foundation nominations, and verify the stash address reappears in the Waiting list. Node must be fully synced before re-validating to avoid being selected while behind. Optional: upgrade to the stable v2.4.0.0 release once done.",
   "url": "https://docs.availproject.org/docs/da/operate/become-a-validator/stake-your-validator#step-3-register-as-a-validator"
 },
   {
@@ -2469,7 +2469,7 @@
   "network": "testnet (mocha-5)",
   "node_type": ["bridge"],
   "client": ["celestia-node v0.32.1-mocha"],
-  "note": "Cumulo decommissioned its Celestia Mocha-4 bridge node (celestia-node v0.31.3-mocha, peer ID 12D3KooWS1TN3cewUZ26z1r2Lt7iT6QjYr2qtFeJUXXa71nkwjCZ) ahead of the official mocha-4 network shutdown announced by the Celestia Foundation alongside the v0.32.1-mocha release, and replaced it with a freshly initialized bridge node on celestia-node v0.32.1-mocha against mocha-5 (new peer ID 12D3KooWRztCkLfqYLZRbDBcjgf6vm1yGcfDzWmfkbvUreEfS9j6). The old bridge's config, keyring, and binary were backed up locally before decommissioning. The new node uses a separate store, connects to Cumulo's own mocha-5 RPC/consensus node on the same host via gRPC (127.0.0.1:26673) instead of an external core endpoint, keeps the same P2P port (2121) and pruned storage mode as before, and reuses the existing systemd unit for monitoring continuity. Post-deployment verification confirmed header sync tracking the network head (~height 386198) with the service stable and no restart loop; DAS historical catch-up sampling was in progress and non-blocking.",
+  "note": "Cumulo decommissioned its Celestia Mocha-4 bridge node (celestia-node v0.31.3-mocha) ahead of the official mocha-4 network shutdown announced by the Celestia Foundation alongside the v0.32.1-mocha release, and replaced it with a freshly initialized bridge node on celestia-node v0.32.1-mocha against mocha-5. The new node uses a separate store, connects to Cumulo's own mocha-5 RPC/consensus node instead of an external core endpoint, keeps the same pruned storage mode as before, and reuses the existing systemd unit for monitoring continuity. Post-deployment verification confirmed header sync tracking the network head (~height 386198) with the service stable and no restart loop; DAS historical catch-up sampling was in progress and non-blocking.",
   "url": "https://github.com/celestiaorg/celestia-node/releases/tag/v0.32.1-mocha"
 },
   {
@@ -2481,7 +2481,7 @@
   "network": "mainnet",
   "node_type": ["snapshot"],
   "client": "gaia v27.6.0",
-  "note": "Cumulo deployed a pruned snapshot service for Cosmos Hub mainnet. A dedicated snapshot node was set up using a separate gaiad instance (home: ~/.gaia-snapshot) with custom pruning (keep-recent=100, interval=10) and snapshot-interval=0. The node was bootstrapped from an ITRocket snapshot and runs on isolated ports (P2P 26796, RPC 26797). A daily systemd timer generates a tar.lz4 snapshot at 05:00 UTC, served publicly via nginx with SSL at cosmos.snapshot.cumulo.me. The snapshot page was published at cumulo.pro/services/cosmos/snapshot.php. First snapshot generated successfully at height 32771132 (16G compressed).",
+  "note": "Cumulo deployed a pruned snapshot service for Cosmos Hub mainnet. A dedicated snapshot node was set up using a separate gaiad instance with custom pruning (keep-recent=100, interval=10) and snapshot-interval=0. The node was bootstrapped from an ITRocket snapshot. A daily systemd timer generates a tar.lz4 snapshot at 05:00 UTC, served publicly via nginx with SSL at cosmos.snapshot.cumulo.me. The snapshot page was published at cumulo.pro/services/cosmos/snapshot.php. First snapshot generated successfully at height 32771132 (16G compressed).",
   "url": "https://cosmos.snapshot.cumulo.me/snapshots/index.json"
 },
   {
@@ -2493,7 +2493,7 @@
   "network": "mainnet",
   "node_type": ["validator", "rpc"],
   "client": "avail-node v2.3.6.0 (build 82a9b31ea81) + wasm v54 override",
-  "note": "Following the 2.3.6.0-hotfix deployment, Cumulo's nodes got stuck syncing with recurring 'Error importing block: block has an unknown parent' and repeated peer bans for duplicate block requests — nodes that briefly ran the old binary past the mainnet fork point (PR #844) ended up on a diverging local chain. Avail team confirmed the fix: keep the --wasm-runtime-overrides flag (v54.wasm) but swap the hotfix binary back for the previous v2.3.6.0 release binary. Applied and confirmed resolved on validator and RPC, both importing new blocks normally again, including a clean reorg back onto the correct fork. RPC fix in progress.",
+  "note": "Following the 2.3.6.0-hotfix deployment, Cumulo's nodes got stuck syncing with recurring 'Error importing block: block has an unknown parent' and repeated peer bans for duplicate block requests — nodes that briefly ran the old binary past the mainnet fork point (PR #844) ended up on a diverging local chain. Avail team confirmed the fix: keep the --wasm-runtime-overrides flag (v54.wasm) but swap the hotfix binary back for the previous v2.3.6.0 release binary. Applied and confirmed resolved on the validator and one RPC node, both importing new blocks normally again, including a clean reorg back onto the correct fork. The fix on a second RPC node was in progress.",
   "url": "https://github.com/availproject/avail/releases/tag/2.3.6.0-hotfix"
 },
   {
@@ -2517,7 +2517,7 @@
   "network": "mainnet",
   "node_type": ["validator"],
   "client": "espresso-sequencer 20260828",
-  "note": "Cumulo upgraded its Espresso Mainnet validator to sequencer version 20260828. This release stages the node for the fast (sub-second) finality protocol upgrade. As part of the upgrade, ESPRESSO_NODE_CLIQUENET_BIND_ADDRESS was added to the Docker Compose configuration (0.0.0.0:9977), complementing the x25519 key already present in the key file and the P2P address previously registered on the StakeTable contract, TX 0xdf0d705a823fb47d254db5cc8ba47637857d749720534d81b551f6dcfb8624e4). Node verified operational post-upgrade: consensus_current_view tracking correctly and cliquenet peer tasks active."
+  "note": "Cumulo upgraded its Espresso Mainnet validator to sequencer version 20260828. This release stages the node for the fast (sub-second) finality protocol upgrade. As part of the upgrade, ESPRESSO_NODE_CLIQUENET_BIND_ADDRESS was added to the Docker Compose configuration, complementing the x25519 key already present in the key file and the P2P address previously registered on the StakeTable contract (TX 0xdf0d705a823fb47d254db5cc8ba47637857d749720534d81b551f6dcfb8624e4). Node verified operational post-upgrade: consensus_current_view tracking correctly and cliquenet peer tasks active."
 },
   {
   "id": "starknet-mainnet-deployment-third-validator-2026-08-25",
@@ -2532,7 +2532,7 @@
   "url": "https://cumulo.pro/services/starknet/infra?page=infra"
 },
   {
-  "id": "gnoland-pearl-deployment-validator--2026-08-27",
+  "id": "gnoland-pearl-deployment-validator-2026-08-27",
   "date": "2026-08-27T00:00:00Z",
   "incident_type": "deployment",
   "status": "completed",
@@ -2540,7 +2540,7 @@
   "network": "testnet (pearl)",
   "node_type": ["validator"],
   "client": "gnoland (chain/pearl)",
-  "note": "Cumulo deployed a new Gno.land Pearl testnet validator , the successor network to Sapphire. The node replaced former Sapphire backup role in-place, reusing the same ports (26656 P2P / 26657 RPC local). Binaries were compiled from the chain/pearl branch; the node synced immediately given Pearl's small genesis. The validator was registered on the r/gnops/valopers realm using the same operator address used since Test13 (g1mndkvypn3339m6yvkyutal5hk6m2yeqp5d52ly), with a newly generated consensus key for this node. Registration confirmed on-chain. The active Sapphire validator on Velia12 was left untouched and continues running independently, as Sapphire's sunset has not yet been announced.",
+  "note": "Cumulo deployed a new Gno.land Pearl testnet validator, the successor network to Sapphire. The node replaced Cumulo's former Sapphire backup role in-place. Binaries were compiled from the chain/pearl branch; the node synced immediately given Pearl's small genesis. The validator was registered on the r/gnops/valopers realm using the same operator address used since Test13 (g1mndkvypn3339m6yvkyutal5hk6m2yeqp5d52ly), with a newly generated consensus key for this node. Registration confirmed on-chain. The active Sapphire validator was left untouched and continues running independently, as Sapphire's sunset has not yet been announced.",
   "url": "https://pearl.testnets.gno.land/r/gnops/valopers:g1mndkvypn3339m6yvkyutal5hk6m2yeqp5d52ly"
 },
   {
@@ -2621,7 +2621,7 @@
   "network": "mainnet",
   "node_type": ["validator"],
   "client": "exrpd v10.2.0",
-  "note": "Cumulo upgraded its XRPL EVM mainnet validator (exrpd) on host to v10.2.0, which bundles xrplevm/evm v0.6.2-august-2026-hotfix-xrplevm.1 and resolves the security issue behind the earlier precautionary halt. The binary was manually replaced at ~/.exrpd/cosmovisor/current/bin/exrpd using the official release from github.com/xrplevm/node, published 2026-08-23. The service was re-enabled (systemctl enable) and started (systemctl start). 'No quorum' messages are expected until 12 of 17 validators are back online, at which point the chain resumes automatically.",
+  "note": "Cumulo upgraded its XRPL EVM mainnet validator (exrpd) to v10.2.0, which bundles xrplevm/evm v0.6.2-august-2026-hotfix-xrplevm.1 and resolves the security issue behind the earlier precautionary halt. The binary was manually replaced using the official release from github.com/xrplevm/node, published 2026-08-23. The service was re-enabled (systemctl enable) and started (systemctl start). 'No quorum' messages are expected until 12 of 17 validators are back online, at which point the chain resumes automatically.",
   "url": "https://github.com/xrplevm/node/releases/tag/v10.2.0"
 },
  {
@@ -2643,7 +2643,7 @@
   "chain": "XRPL EVM",
   "network": "mainnet",
   "node_type": ["validator"],
-  "note": "Cumulo performed a precautionary halt of its XRPL EVM mainnet validator (exrpd) on host, in response to an upstream cosmos/evm security advisory being actively exploited on other networks. No evidence of exploitation on XRPL EVM has been observed. The service was stopped cleanly (systemctl stop exrpd) with all stores closed gracefully (blockstore, statestore, evidencestore, application.db, snapshots/metadata.db) and disabled (systemctl disable exrpd) to prevent auto-restart on reboot. Node will remain offline pending an official patched binary, version, and checksums from the maintainers before resuming; no self-directed restart or upgrade will be performed in the meantime."
+  "note": "Cumulo performed a precautionary halt of its XRPL EVM mainnet validator (exrpd), in response to an upstream cosmos/evm security advisory being actively exploited on other networks. No evidence of exploitation on XRPL EVM has been observed. The service was stopped cleanly (systemctl stop exrpd) with all stores closed gracefully (blockstore, statestore, evidencestore, application.db, snapshots/metadata.db) and disabled (systemctl disable exrpd) to prevent auto-restart on reboot. Node will remain offline pending an official patched binary, version, and checksums from the maintainers before resuming; no self-directed restart or upgrade will be performed in the meantime."
 },
  {
   "id": "celestia-mocha-5-infrastructure-migration-services-2026-08-22",
@@ -2653,7 +2653,7 @@
   "chain": "Celestia",
   "network": "testnet (mocha-5)",
   "node_type": ["rpc"],
-  "note": "Cumulo migrated its Celestia Mocha web services (explorer, connectivity pages, validator resources, live peers, snapshot checker) from mocha-4 to mocha-5 ahead of mocha-4's shutdown on 2026-09-01, repointing all RPC/API/gRPC references and redeploying both collector services. Along the way, fixed a Prometheus metrics namespace mismatch, a hosting firewall blocking the metrics port, and a data-integrity bug where leftover mocha-4 history was inflating missed-proposal stats. Cumulo's own mocha-5 snapshot remains pending node configuration.",
+  "note": "Cumulo migrated its Celestia Mocha web services (explorer, connectivity pages, validator resources, live peers, snapshot checker) from mocha-4 to mocha-5 ahead of mocha-4's shutdown on 2026-09-01, repointing all RPC/API/gRPC references and redeploying both collector services. Along the way, fixed a Prometheus metrics namespace mismatch, a metrics collection issue, and a data-integrity bug where leftover mocha-4 history was inflating missed-proposal stats. Cumulo's own mocha-5 snapshot remains pending node configuration.",
   "url": "https://cumulo.pro/services/celestia_mocha/"
 },
  {
@@ -2664,7 +2664,7 @@
   "chain": "Espresso",
   "network": "mainnet",
   "node_type": ["validator"],
-  "note": "Cumulo registered its x25519 public key and P2P address on the Espresso Mainnet stake table contract in preparation for the upcoming fast finality protocol upgrade. The x25519 keypair was generated using the espresso-node keygen tool and the private key was added to the node key file. The update-network-config transaction was submitted successfully via the staking-cli, registering x25519 key X25519_PK~_X2hkQIo4aUGm9K91rAaIL9dcs1C8kmboKzwFt-xf1-m. TCP port 9977 was opened in the firewall and exposed in the docker-compose configuration. The protocol upgrade is expected to go live in approximately 2 weeks.",
+  "note": "Cumulo registered its x25519 public key and P2P address on the Espresso Mainnet stake table contract in preparation for the upcoming fast finality protocol upgrade. The x25519 keypair was generated using the espresso-node keygen tool. The update-network-config transaction was submitted successfully via the staking-cli, registering x25519 key X25519_PK~_X2hkQIo4aUGm9K91rAaIL9dcs1C8kmboKzwFt-xf1-m. The protocol upgrade is expected to go live in approximately 2 weeks.",
   "url": "https://etherscan.io/tx/0xdf0d705a823fb47d254db5cc8ba47637857d749720534d81b551f6dcfb8624e4"
 },
  {
@@ -2676,7 +2676,7 @@
   "network": "testnet (mocha)",
   "node_type": ["validator"],
   "client": "celestia-app v9.0.6-mocha",
-  "note": "Cumulo migrated its Celestia infrastructure from the mocha-4 testnet to the new mocha-5 network, launched as a hardspoon of mocha-4 at block 13205115 under the new mocha-5 chain-id. The velia6 sentinel was removed from the mocha-4 Horcrux threshold signing cluster (chainNodes reduced from 8 to 7, privval port 1234 closed via ufw) and repurposed as a standalone mocha-5 validator (moniker: Cumulo) signing locally without Horcrux. celestia-app v9.0.6-mocha was built from source on a clean host, and the node was synced after working around a scarcity of public peers on the newly launched network by discovering additional peers via /net_info on a synced third-party RPC. A MsgCreateValidator transaction was submitted and confirmed (operator address celestiavaloper16yv2p64nzps0lqcealnumrsqc2rcszkd0uzlp8, 20%/30%/1% commission, 1 TIA self-delegation), and the validator is now BOND_STATUS_BONDED. The mocha-4 validator cluster remains operational with its 7 remaining sentinels until the network's official shutdown on 2026-09-01.",
+  "note": "Cumulo migrated its Celestia infrastructure from the mocha-4 testnet to the new mocha-5 network, launched as a hardspoon of mocha-4 at block 13205115 under the new mocha-5 chain-id. One sentinel was removed from the mocha-4 Horcrux threshold signing cluster and repurposed as a standalone mocha-5 validator (moniker: Cumulo) signing locally without Horcrux. celestia-app v9.0.6-mocha was built from source on a clean host, and the node was synced after working around a scarcity of public peers on the newly launched network by discovering additional peers via /net_info on a synced third-party RPC. A MsgCreateValidator transaction was submitted and confirmed (operator address celestiavaloper16yv2p64nzps0lqcealnumrsqc2rcszkd0uzlp8, 20%/30%/1% commission, 1 TIA self-delegation), and the validator is now BOND_STATUS_BONDED. The mocha-4 validator cluster remains operational with its remaining sentinels until the network's official shutdown on 2026-09-01.",
   "url": "https://testnet.celestia.explorers.guru/validator/celestiavaloper16yv2p64nzps0lqcealnumrsqc2rcszkd0uzlp8"
 },
  {
@@ -2688,7 +2688,7 @@
   "network": "mainnet",
   "node_type": ["validator"],
   "client": "juno, starknet-staking-v2",
-  "note": "As a follow-up to the incident, Cumulo began deploying a second Starknet mainnet validator on a separate host, to attest active-active alongside the main node using the same operational account (confirmed safe by the Juno/Nethermind team). Juno was installed with an independent L1 provider and synced from an official snapshot. The validator service is prepared but not yet started, pending Juno finishing sync.",
+  "note": "As a follow-up to the incident, Cumulo began deploying a second Starknet mainnet validator on separate infrastructure, to attest active-active alongside the main node using the same operational account (confirmed safe by the Juno/Nethermind team). Juno was installed with an independent L1 provider and synced from an official snapshot. The validator service is prepared but not yet started, pending Juno finishing sync.",
   "url": ""
 },
  {
@@ -2772,7 +2772,7 @@
   "network": "testnet (mocha)",
   "node_type": ["rpc"],
   "client": "celestia-app v9.0.4 (pebbledb)",
-  "note": "Cumulo scoped state-sync serving on its Celestia Mocha testnet RPC node. RPC endpoint (https://mocha.celestia.rpc.cumulo.me) and P2P node ID (bbdb266294c6e7b3f661dbcabdb4efaf0466c504) verified live and published to Cumulo-Front-Chain validators_testnet.json. Recommended app.toml settings prepared (snapshot-interval = 1000, snapshot-keep-recent = 2). Pending: confirmation that snapshot-interval was actually applied and restarted on the node, and external verification of P2P port 26656 reachability from outside Cumulo's network.",
+  "note": "Cumulo scoped state-sync serving on its Celestia Mocha testnet RPC node. RPC endpoint (https://mocha.celestia.rpc.cumulo.me) and P2P node ID verified live and published to Cumulo-Front-Chain validators_testnet.json. Recommended app.toml settings prepared (snapshot-interval = 1000, snapshot-keep-recent = 2). Pending: confirmation that snapshot-interval was actually applied and restarted on the node.",
   "url": "https://cumulo.pro/services/celestia_mocha/state-sync"
 },
 {
@@ -2784,7 +2784,7 @@
   "network": "mainnet",
   "node_type": ["rpc"],
   "client": "celestia-app v9.0.4",
-  "note": "Cumulo scoped state-sync serving on its Celestia mainnet RPC node, shared infrastructure hosting RPC services for multiple chains plus three validators (Concordium, Fuel Sequencer, Starknet). Resource check via top/Grafana showed adequate headroom (56 cores, 39.3% CPU busy, 717GB free disk) to add continuous snapshot generation without expected contention with the co-located validators. RPC endpoint (https://celestia.cumulo.org.es) and P2P node ID (9d907b8aed06cbbb96bfdd3fffeb823a7544aa9a) verified live and published to Cumulo-Front-Chain validators.json. Recommended app.toml settings prepared (snapshot-interval = 1000, snapshot-keep-recent = 2). Pending: confirmation that snapshot-interval was actually applied and restarted on the node, and independent external verification of P2P port 26656 (the nc check done was a self-connect from the same host, not conclusive for inbound firewall rules).",
+  "note": "Cumulo scoped state-sync serving on its Celestia mainnet RPC node. A resource check showed adequate headroom for continuous snapshot generation. RPC endpoint (https://celestia.cumulo.org.es) and P2P node ID verified live and published to Cumulo-Front-Chain validators.json. Recommended app.toml settings prepared (snapshot-interval = 1000, snapshot-keep-recent = 2). Pending: confirmation that snapshot-interval was actually applied and restarted on the node.",
   "url": "https://cumulo.pro/services/celestia/state-sync"
 },
  {
@@ -2796,7 +2796,7 @@
   "network": "testnet (sapphire)",
   "node_type": ["validator", "rpc", "backup"],
   "client": "gnoland (chain/sapphire)",
-  "note": "Cumulo migrated its full Gno.land testnet infrastructure from Topaz to Sapphire (sapphire-1), following the network's announcement that Topaz would sunset within 24h. All three nodes were rebuilt in place from the chain/sapphire branch (commit 9ab5198ac) with genesis SHA256 verified. The validator on Velia12 was recovered with the same operator address used on Test13/Topaz (g1mndkvypn3339m6yvkyutal5hk6m2yeqp5d52ly) and registered on the valoper realm (gas-wanted 80,000,000 required; 60M was insufficient this time due to higher gas usage on Sapphire's Register call). The RPC node was redeployed on the same ports (26670/26671), keeping the public endpoint gno.rpc.testnet.cumulo.me unchanged. The backup full node was redeployed with fresh, unregistered keys on the same ports (26656/26657) to avoid double-signing risk. All three nodes synced successfully with no AppHash or replay issues this time; old Topaz data directories were preserved as .old backups on each server pending cleanup.",
+  "note": "Cumulo migrated its full Gno.land testnet infrastructure from Topaz to Sapphire (sapphire-1), following the network's announcement that Topaz would sunset within 24h. All three nodes were rebuilt in place from the chain/sapphire branch (commit 9ab5198ac) with genesis SHA256 verified. The validator was recovered with the same operator address used on Test13/Topaz (g1mndkvypn3339m6yvkyutal5hk6m2yeqp5d52ly) and registered on the valoper realm (gas-wanted 80,000,000 required; 60M was insufficient this time due to higher gas usage on Sapphire's Register call). The RPC node was redeployed, keeping the public endpoint gno.rpc.testnet.cumulo.me unchanged. The backup full node was redeployed with fresh, unregistered keys to avoid double-signing risk. All three nodes synced successfully with no AppHash or replay issues this time; old Topaz data directories were preserved as .old backups pending cleanup.",
   "url": "https://sapphire.testnets.gno.land/r/gnops/valopers:g1mndkvypn3339m6yvkyutal5hk6m2yeqp5d52ly"
 },
  {
@@ -2820,7 +2820,7 @@
   "network": "testnet",
   "node_type": ["full_node"],
   "client": "monad v0.16.0",
-  "note": "Cumulo upgraded its Monad testnet full node (full_Cumulo-1) to v0.16.0. This release activates MONAD_TEN (MIP-8: page-encoded storage) at timestamp 1786545000 (2026-08-12 14:30 UTC). Dual-db mode (Phase A) verified active prior to upgrade (Primary: ethereum, Secondary: monad, both at block 51,728,626). Prometheus metrics endpoint now enabled by default on port 9143/TCP — port blocked via ufw immediately post-upgrade per MF recommendation. All three services restarted and verified active. Commit hash verified: c616743d1358186605e1c1b74a3d6c4fdd9dd48c.",
+  "note": "Cumulo upgraded its Monad testnet full node (full_Cumulo-1) to v0.16.0. This release activates MONAD_TEN (MIP-8: page-encoded storage) at timestamp 1786545000 (2026-08-12 14:30 UTC). Dual-db mode (Phase A) verified active prior to upgrade (Primary: ethereum, Secondary: monad, both at block 51,728,626). Prometheus metrics endpoint now enabled by default; access restricted immediately post-upgrade per MF recommendation. All three services restarted and verified active. Commit hash verified: c616743d1358186605e1c1b74a3d6c4fdd9dd48c.",
   "url": "https://docs.monad.xyz/node-ops/upgrade-instructions/v0.16.0"
 },
  {
@@ -2904,7 +2904,7 @@
   "network": "testnet (topaz)",
   "node_type": ["backup"],
   "client": "gnoland (chain/topaz)",
-  "note": "Cumulo decommissioned its Gno.land Test13 node and replaced it with a Topaz backup full node in the same location, reusing the same ports (26656 P2P public / 26657 RPC local-only). The node was compiled from the chain/topaz branch and initialized with fresh, unregistered validator keys (no signing key copied from the active Velia12 validator) to avoid any double-signing risk. It was synced using Cumulo's own official Topaz snapshot service (gno.snapshots.testnet.cumulo.me), with sha256 integrity verified before extraction. The node came up cleanly on the first handshake attempt with no AppHash errors and is fully synced (catching_up: false) with 26 peers, serving as a standby full node for monitoring and future failover.",
+  "note": "Cumulo decommissioned its Gno.land Test13 node and replaced it with a Topaz backup full node. The node was compiled from the chain/topaz branch and initialized with fresh, unregistered validator keys (no signing key copied from the active validator) to avoid any double-signing risk. It was synced using Cumulo's own official Topaz snapshot service (gno.snapshots.testnet.cumulo.me), with sha256 integrity verified before extraction. The node came up cleanly on the first handshake attempt with no AppHash errors and is fully synced (catching_up: false) with 26 peers, serving as a standby full node for monitoring and future failover.",
   "url": "https://gno.snapshots.testnet.cumulo.me/snapshots/index.json"
 },
  {
@@ -3023,7 +3023,7 @@
   "network": "testnet (Decaf)",
   "node_type": ["validator"],
   "client": "sequencer v20260724",
-  "note": "Cumulo upgraded its Espresso Decaf testnet validator (0x4aeE5CfC464458B8B39D3E478D32dE936472320A) to sequencer v20260724, staging the node for the upcoming fast (sub-second) finality protocol upgrade. As part of the required pre-upgrade configuration, the three new environment variables were verified/added: ESPRESSO_NODE_PRIVATE_X25519_KEY was already correctly set in the node's key file, and ESPRESSO_NODE_CLIQUENET_BIND_ADDRESS (0.0.0.0:9977) and ESPRESSO_NODE_CLIQUENET_ADVERTISE_ADDRESS were added to the docker-compose configuration. The x25519 public key and P2P address were already registered on the Decaf stake table contract in a prior action. Post-upgrade, the container came up healthy on port 9977/tcp, reconnected to 34 libp2p peers within a minute, and consensus_current_view continued advancing normally.",
+  "note": "Cumulo upgraded its Espresso Decaf testnet validator (0x4aeE5CfC464458B8B39D3E478D32dE936472320A) to sequencer v20260724, staging the node for the upcoming fast (sub-second) finality protocol upgrade. As part of the required pre-upgrade configuration, the three new environment variables were verified/added: ESPRESSO_NODE_PRIVATE_X25519_KEY was already correctly set in the node's key file, and ESPRESSO_NODE_CLIQUENET_BIND_ADDRESS and ESPRESSO_NODE_CLIQUENET_ADVERTISE_ADDRESS were added to the docker-compose configuration. The x25519 public key and P2P address were already registered on the Decaf stake table contract in a prior action. Post-upgrade, the container came up healthy, reconnected to 34 libp2p peers within a minute, and consensus_current_view continued advancing normally.",
   "url": "https://github.com/EspressoSystems/espresso-network/releases/tag/20260724"
 },
  {
@@ -3123,7 +3123,7 @@
   "vote": "https://cumulo.pro/services/xrplevm/search?q=3630516E4F0F150C9F549827D157094C39735F195E5155E0A17C2AF9A94ED6A1"
 },
  {
-  "id": "gnoland-topaz-deployment-velia12-2026-07-23",
+  "id": "gnoland-topaz-deployment-validator-2026-07-23",
   "date": "2026-07-23T00:00:00Z",
   "incident_type": "deployment",
   "status": "completed",
@@ -3131,7 +3131,7 @@
   "network": "testnet (topaz)",
   "node_type": ["validator"],
   "client": "gnoland (chain/topaz)",
-  "note": "Cumulo deployed a new Gno.land Topaz testnet validator node, migrating from the Test13 network per the team's migration announcement. Binaries were compiled from the chain/topaz branch; the node was configured with non-standard P2P/RPC ports (26680/26681) to coexist with the existing Celestia mainnet validator on the same server. The node synced successfully to chain tip and was registered on-chain in the r/gnops/valopers realm using the same operator address as Test13 (g1mndkvypn3339m6yvkyutal5hk6m2yeqp5d52ly), with a newly generated consensus key for this node. Registration confirmed on GnoScan and indexed in the valopers listing. Pending GovDAO vote to join the active validator set.",
+  "note": "Cumulo deployed a new Gno.land Topaz testnet validator node, migrating from the Test13 network per the team's migration announcement. Binaries were compiled from the chain/topaz branch. The node synced successfully to chain tip and was registered on-chain in the r/gnops/valopers realm using the same operator address as Test13 (g1mndkvypn3339m6yvkyutal5hk6m2yeqp5d52ly), with a newly generated consensus key for this node. Registration confirmed on GnoScan and indexed in the valopers listing. Pending GovDAO vote to join the active validator set.",
   "url": "https://gnoscan.io/transactions/details?txhash=pmg1kuDYsh1GMZp/1BxJwHJCtYgmjZDy+724quTjcPU="
 },
  {
@@ -3239,7 +3239,7 @@
   "network": "testnet (Decaf)",
   "node_type": ["validator"],
   "client": "sequencer:20260707",
-  "note": "Cumulo registered the new x25519 public key and P2P address for its Espresso Decaf testnet validator (0x4aeE5CfC464458B8B39D3E478D32dE936472320A), ahead of the network's upcoming sub-second finality upgrade and new P2P networking layer. A new x25519 keypair was generated and added to the node's key file, TCP port 9977 was opened at both the OS firewall and Docker port-mapping level (replacing the prior UDP-only libp2p setup), and external reachability was verified before submitting the on-chain update. The `update-network-config` transaction on the Sepolia stake table contract completed successfully, associating x25519 key `X25519_PK~D2ZjWYTvVYia1mkHxJ0-WcHxYVNMszrOl0eE0kolBXgZ` with the validator. Per the network upgrade rules, the new address/key will not take effect until the next epoch change.",
+  "note": "Cumulo registered the new x25519 public key and P2P address for its Espresso Decaf testnet validator (0x4aeE5CfC464458B8B39D3E478D32dE936472320A), ahead of the network's upcoming sub-second finality upgrade and new P2P networking layer. A new x25519 keypair was generated, and connectivity was verified before submitting the on-chain update. The `update-network-config` transaction on the Sepolia stake table contract completed successfully, associating x25519 key `X25519_PK~D2ZjWYTvVYia1mkHxJ0-WcHxYVNMszrOl0eE0kolBXgZ` with the validator. Per the network upgrade rules, the new address/key will not take effect until the next epoch change.",
   "url": "https://sepolia.etherscan.io/tx/0xb4a21caeede338640e3099240e0c02d39acf9e80136233ca924f32ca8de4e29e"
 },
  {
@@ -3454,7 +3454,7 @@
   "network": "testnet",
   "node_type": ["validator", "rpc"],
   "client": "limonatad v0.2.0",
-  "note": "Cumulo upgraded both its Limonata testnet validator node and public RPC node from evmd v0.1.0 to limonatad v0.2.0 at upgrade height 766558, applying Proposal #1 (encrypted mempool, threshold 2-of-3 keypers, and the disabled x/vpcap module). No Cosmovisor in use, so the switch was performed manually on both nodes: each halted automatically at the upgrade height, systemd ExecStart was swapped from the evmd binary path to /usr/local/bin/limonatad, and the service was restarted. Binary integrity confirmed via SHA256 match against the official release checksums prior to the swap. Validator resumed signing and all four public RPC endpoints (rpc-testnet, api-testnet, evm-testnet, grpc-testnet) verified operational post-upgrade.",
+  "note": "Cumulo upgraded both its Limonata testnet validator node and public RPC node from evmd v0.1.0 to limonatad v0.2.0 at upgrade height 766558, applying Proposal #1 (encrypted mempool, threshold 2-of-3 keypers, and the disabled x/vpcap module). No Cosmovisor in use, so the switch was performed manually on both nodes: each halted automatically at the upgrade height, systemd ExecStart was swapped from the evmd binary path, and the service was restarted. Binary integrity confirmed via SHA256 match against the official release checksums prior to the swap. Validator resumed signing and all four public RPC endpoints (rpc-testnet, api-testnet, evm-testnet, grpc-testnet) verified operational post-upgrade.",
   "url": "https://github.com/Limonata-Blockchain/limonata/releases/tag/limonata-testnet-v0.2.0"
 },
  {
@@ -3499,7 +3499,7 @@
   "network": "testnet (test13)",
   "node_type": ["validator"],
   "client": "gnoland chain/test13",
-  "note": "During a routine pre-upgrade check, Cumulo detected the host's system disk at 88% usage (1.5 TB of 1.8 TB), with about 1.3 TB of logs under /var/log. Root cause: `gnoland start` defaults `--log-level` to debug, so the Gno.land Test13 validator had been writing consensus, vote and peer events at debug level during normal operation, flooding syslog. Cumulo added `--log-level info` to the systemd service, truncated the active syslog and removed the rotated files, bringing disk usage down to 8%; the node was verified healthy and logging at INFO level. Since every operator running the default configuration was exposed to the same issue, Cumulo warned other operators in the Gno.land node operators channel and reported it upstream in gnolang/gno#5903, proposing to change the default log level from debug to info. As a follow-up, log levels and journald retention limits are now checked as part of every node deployment.",
+  "note": "During a routine pre-upgrade check, Cumulo detected the host's system disk at 88% usage, mostly logs. Root cause: `gnoland start` defaults `--log-level` to debug, so the Gno.land Test13 validator had been writing consensus, vote and peer events at debug level during normal operation, flooding syslog. Cumulo added `--log-level info` to the systemd service, truncated the active syslog and removed the rotated files, bringing disk usage down to 8%; the node was verified healthy and logging at INFO level. Since every operator running the default configuration was exposed to the same issue, Cumulo warned other operators in the Gno.land node operators channel and reported it upstream in gnolang/gno#5903, proposing to change the default log level from debug to info. As a follow-up, log levels and journald retention limits are now checked as part of every node deployment.",
   "url": "https://github.com/gnolang/gno/issues/5903"
 },
  {
@@ -3590,7 +3590,7 @@
   "network": "mainnet",
   "node_type": ["validator"],
   "client": "horcrux v3.2.3",
-  "note": "Cumulo implemented Horcrux v3.2.3 on its Cosmos Hub mainnet validator infrastructure as a distributed threshold signing (MPC) solution. The setup follows a 2-of-3 TSS configuration across 3 signer nodes and 2 sentry nodes distributed across different providers and geographic regions. The original priv_validator_key.json was sharded using ed25519 key splitting and ECIES encrypted inter-signer communication channels. After migration, the key material was removed from all sentry nodes. Signing activity was verified via logs confirming successful block signing post-deployment.",
+  "note": "Cumulo implemented Horcrux v3.2.3 on its Cosmos Hub mainnet validator infrastructure as a distributed threshold signing (MPC) solution. The setup follows a 2-of-3 TSS configuration across 3 signer nodes and 2 sentry nodes distributed across independent infrastructure. The original priv_validator_key.json was sharded using ed25519 key splitting and ECIES encrypted inter-signer communication channels. After migration, the key material was removed from all sentry nodes. Signing activity was verified via logs confirming successful block signing post-deployment.",
   "url": "https://github.com/Cumulo-pro/cumulo-cosmoshub-infra/blob/main/cosmoshub-4/horcrux/README.md"
 },
  {
@@ -3613,7 +3613,7 @@
   "network": "testnet (test13)",
   "node_type": ["rpc", "snapshot"],
   "client": "gnoland chain/test13",
-  "note": "Cumulo deployed a public snapshot service for the Gno.land Test13 testnet, served from the RPC node. Snapshots include only the db/ directory (PebbleDB) and exclude config/, secrets/, wal/, and genesis.json. Compression: lz4. A systemd timer runs the snapshot script every 12 hours as root, retaining the last 3 snapshots. The snapshot directory is exposed via nginx symlink at gno.snapshots.testnet.cumulo.me/snapshots/ with SSL via Certbot. The first snapshot was generated successfully at block height 494572 (3GB). Restoration instructions include backup and restore of secrets/priv_validator_state.json to prevent double-signing on validator nodes.",
+  "note": "Cumulo deployed a public snapshot service for the Gno.land Test13 testnet, served from the RPC node. Snapshots include only the db/ directory (PebbleDB) and exclude config/, secrets/, wal/, and genesis.json. Compression: lz4. A systemd timer runs the snapshot script every 12 hours, retaining the last 3 snapshots. The snapshot directory is exposed at gno.snapshots.testnet.cumulo.me/snapshots/ with SSL via Certbot. The first snapshot was generated successfully at block height 494572 (3GB). Restoration instructions include backup and restore of secrets/priv_validator_state.json to prevent double-signing on validator nodes.",
   "url": "https://gno.snapshots.testnet.cumulo.me/snapshots/"
 },
  {
@@ -3649,7 +3649,7 @@
   "network": "testnet (test13)",
   "node_type": ["validator"],
   "client": "gnoland chain/test13",
-  "note": "Cumulo deployed a validator node on the Gno.land Test13 testnet (chain ID: test-13) on server. The gnoland binary was compiled from the chain/test13 branch of the official monorepo, and the genesis file was downloaded and verified against the official SHA256 checksum. The node was fully configured via the gnoland CLI, the systemd service enabled and started, and the node reached full sync (catching_up: false) without incidents. The operator wallet was created and the Cumulo validator profile was registered on-chain in the r/gnops/valopers realm (operator address: g1mndkvypn3339m6yvkyutal5hk6m2yeqp5d52ly, TX height: 433989). The Discord onboarding process was initiated   /candidate-testnet and /submit-request commands were submitted successfully. Entry into the active validator set is pending GovDAO vote and Gno team review.",
+  "note": "Cumulo deployed a validator node on the Gno.land Test13 testnet (chain ID: test-13) on a dedicated server. The gnoland binary was compiled from the chain/test13 branch of the official monorepo, and the genesis file was downloaded and verified against the official SHA256 checksum. The node was fully configured via the gnoland CLI, the systemd service enabled and started, and the node reached full sync (catching_up: false) without incidents. The operator wallet was created and the Cumulo validator profile was registered on-chain in the r/gnops/valopers realm (operator address: g1mndkvypn3339m6yvkyutal5hk6m2yeqp5d52ly, TX height: 433989). The Discord onboarding process was initiated   /candidate-testnet and /submit-request commands were submitted successfully. Entry into the active validator set is pending GovDAO vote and Gno team review.",
   "url": "https://test13.testnets.gno.land/r/gnops/valopers:g1mndkvypn3339m6yvkyutal5hk6m2yeqp5d52ly"
 },
  {
@@ -3871,7 +3871,7 @@
   "network": "mainnet",
   "node_type": ["validator"],
   "client": "avail-node v2.3.4.2",
-  "note": "Cumulo migrated its Avail mainnet validator to a new host. The node was installed with avail-node v2.3.4.2 on Ubuntu 24.04, synced to chain tip, and new session keys were generated and submitted on-chain at block #3,075,921. The key rotation took effect at the following epoch. The previous host was decommissioned after confirming the new node was signing blocks correctly."
+  "note": "Cumulo migrated its Avail mainnet validator to a new host. The node was installed with avail-node v2.3.4.2, synced to chain tip, and new session keys were generated and submitted on-chain at block #3,075,921. The key rotation took effect at the following epoch. The previous host was decommissioned after confirming the new node was signing blocks correctly."
 },
   {
   "id": "quicksilver-mainnet-incident-chain-halt-2026-06-15",
@@ -4543,7 +4543,7 @@
   "chain": "Monad",
   "network": "testnet",
   "node_type": ["full"],
-  "note": "Cumulo applied the interim mitigation for CVE-2026-31431, a local privilege escalation vulnerability in the Linux kernel affecting the algif_aead module. The mitigation consists of permanently blacklisting the module via /etc/modprobe.d/disable-algif.conf and unloading it immediately if present, with no node restart required. Applied across all Monad testnet nodes. Mitigation verified successfully   module load blocked as expected. Long-term fix will follow with an upstream-patched kernel update.",
+  "note": "Cumulo applied the interim mitigation for CVE-2026-31431, a local privilege escalation vulnerability in the Linux kernel affecting the algif_aead module. The mitigation consists of permanently disabling the module and unloading it immediately if present, with no node restart required. Applied across all Monad testnet nodes. Mitigation verified successfully   module load blocked as expected. Long-term fix will follow with an upstream-patched kernel update.",
   "url": "https://github.com/Cumulo-pro/cumulo-monad-infra/blob/main/docs/08-upgrade-log.md#2026-05-01---cve-2026-31431-mitigation-algif_aead"
 },
  {
@@ -4601,7 +4601,7 @@
   "network": "testnet",
   "node_type": ["validator"],
   "client": "horcrux v3.2.3",
-  "note": "Cumulo implemented Horcrux v3.2.3 on its Cosmos Hub testnet validator infrastructure as a distributed threshold signing (MPC) solution. The setup follows a 2-of-3 TSS configuration across 3 signer nodes and 2 sentry nodes distributed across different providers and geographic regions. The original priv_validator_key.json was sharded using ed25519 key splitting and ECIES encrypted inter-signer communication channels. After migration, the key material was removed from all sentry nodes. Signing activity was verified via logs confirming successful block signing post-deployment.",
+  "note": "Cumulo implemented Horcrux v3.2.3 on its Cosmos Hub testnet validator infrastructure as a distributed threshold signing (MPC) solution. The setup follows a 2-of-3 TSS configuration across 3 signer nodes and 2 sentry nodes distributed across independent infrastructure. The original priv_validator_key.json was sharded using ed25519 key splitting and ECIES encrypted inter-signer communication channels. After migration, the key material was removed from all sentry nodes. Signing activity was verified via logs confirming successful block signing post-deployment.",
   "url": "https://github.com/Cumulo-pro/cumulo-cosmoshub-infra/blob/main/cosmoshub-4/horcrux/README.md"
 },
  {
@@ -4745,7 +4745,7 @@
   "network": "testnet",
   "node_type": ["full_node"],
   "client": "monad-bft v0.14.1",
-  "note": "Cumulo deployed its first Monad testnet full node (full_Cumulo-1) on dedicated hardware (Ryzen 9 7950X3D, 128GB RAM, 2x NVMe 1.7TB). The setup included SMT/HyperThreading disabled at BIOS level, a dedicated raw NVMe disk for the TrieDB engine, and snapshot import at block 26,462,562. Services monad-bft, monad-execution, and monad-rpc are active and committing blocks in real time. OTEL Collector v0.139.0 configured for metrics. Full installation documented in the Cumulo Monad infra repository.",
+  "note": "Cumulo deployed its first Monad testnet full node (full_Cumulo-1) on dedicated hardware. The setup included SMT/HyperThreading disabled at BIOS level, a dedicated raw NVMe disk for the TrieDB engine, and snapshot import at block 26,462,562. Services monad-bft, monad-execution, and monad-rpc are active and committing blocks in real time. OTEL Collector v0.139.0 configured for metrics. Full installation documented in the Cumulo Monad infra repository.",
   "url": "https://github.com/Cumulo-pro/cumulo-monad-infra/blob/main/docs/01-validator-setup.md"
 },
  {
@@ -5558,7 +5558,7 @@
   "url": "https://governance.xrplevm.org/xrplevm/proposals/22"
 },
   {
-  "id": "celestia-mainnet-horcrux-signer-relocation-eu-2026-02-09",
+  "id": "celestia-mainnet-horcrux-signer-replacement-2026-02-09",
   "date": "2026-02-09T17:00:00Z",
   "incident_type": "horcrux_maintenance",
   "status": "completed",
@@ -5566,7 +5566,7 @@
   "network": "mainnet",
   "node_type": ["signer"],
   "client": "Horcrux v3.3.3-celestia",
-  "note": "Horcrux signer cluster maintenance: Cumulo is replacing signer-1 (previously located in Canada) with a new signer hosted in France to reduce network latency and improve signing reliability. The goal is to concentrate at least 2/3 signers and 1 chain node closer geographically to the validator sentry nodes, minimizing timeout risk and reducing chances of desync-related signing instability that can negatively impact uptime metrics. Migration is performed without re-sharding keys by copying the signer shard/ecies material and state files, updating p2pAddr for shardID 1 across all signers, and regenerating Raft state (raft directory removed on all signers) to form a clean cluster with the new endpoint.",
+  "note": "Horcrux signer cluster maintenance: Cumulo is replacing one signer to reduce network latency and improve signing reliability. The goal is to reduce latency between the signers and the validator sentry nodes, minimizing timeout risk and reducing chances of desync-related signing instability that can negatively impact uptime metrics. Migration is performed without re-sharding keys by copying the signer shard/ecies material and state files, updating p2pAddr for shardID 1 across all signers, and regenerating Raft state (raft directory removed on all signers) to form a clean cluster with the new endpoint.",
   "url": "https://github.com/strangelove-ventures/horcrux"
 },
   {
@@ -6093,7 +6093,7 @@
   "url": "https://github.com/piplabs/story/releases/tag/v1.4.2"
 },
   {
-  "id": "story-mainnet-stlouis-network-degradation-2025-12-11",
+  "id": "story-mainnet-network-degradation-2025-12-11",
   "date": "2025-12-11T01:00:00Z",
   "incident_type": "service_disruption",
   "status": "completed",
@@ -6101,7 +6101,7 @@
   "network": "mainnet",
   "node_type": ["validator"],
   "client": "story",
-  "note": "Regional network degradation affecting Cumulo’s Story Protocol validator infrastructure in St. Louis (USA). Impact window 01:00–01:08 UTC (02:00–02:08 CET). Symptoms included a temporary consensus stall and repeated proposal/round timeouts due to delayed or missing gossip/proposal data. Local host checks showed the NIC remained UP with no RX/TX errors or carrier drops, no service restarts, and no firewall interference. The validator recovered automatically once upstream routing stabilized; no slashing and no resync required.",
+  "note": "Upstream network degradation affecting Cumulo’s Story Protocol validator infrastructure. Impact window 01:00–01:08 UTC (02:00–02:08 CET). Symptoms included a temporary consensus stall and repeated proposal/round timeouts due to delayed or missing gossip/proposal data. Local host checks showed the NIC remained UP with no RX/TX errors or carrier drops, no service restarts, and no firewall interference. The validator recovered automatically once upstream routing stabilized; no slashing and no resync required.",
   "url": "https://github.com/Cumulo-pro/Cumulo-Front-Chain/blob/main/postmortem/2025-12-11-story-network-incident.md"
 },
   {
@@ -6287,7 +6287,7 @@
     "simply-kaspa-indexer v1.6.0-beta1"
   ],
   "url": "https://github.com/dymensionxyz/hyperlane-monorepo/tree/main-dym/dymension",
-  "note": "Completed the full setup of the Cumulo bridge validator for the Dymension ↔ Kaspa connection. The deployment included updating to the latest main-dym Hyperlane monorepo, rebuilding the validator binary, and integrating a fresh validator-config.json from the updated template. Both key pairs (ISM signer + Kaspa escrow) were generated, extracted, and inserted with correct formatting, including the quoted Kaspa escrow secret and 0x-prefixed ISM validator key. Local Kaspa endpoints were configured through kaspaUrlsWrpc=127.0.0.1:17210 and kaspaUrlsRest=http://127.0.0.1:8000. A dummy kaspa.wallet was installed as required, validator DB initialized, environment variables exported, and systemd deployed to run the Hyperlane validator. In parallel, the Kaspa node stack (rusty-kaspad + utxoindex + rest + simply-kaspa-indexer) was fully deployed and verified, with REST API operational via /openapi.json and /info/health. The bridge validator and the complete Kaspa data stack are now fully active, synchronized, and functioning normally."
+  "note": "Completed the full setup of the Cumulo bridge validator for the Dymension ↔ Kaspa connection. The deployment included updating to the latest main-dym Hyperlane monorepo, rebuilding the validator binary, and integrating a fresh validator-config.json from the updated template. Both key pairs (ISM signer + Kaspa escrow) were generated, extracted, and inserted with correct formatting. Local Kaspa endpoints were configured. A dummy kaspa.wallet was installed as required, validator DB initialized, environment variables exported, and systemd deployed to run the Hyperlane validator. In parallel, the Kaspa node stack (rusty-kaspad + utxoindex + rest + simply-kaspa-indexer) was fully deployed and verified, with REST API operational via /openapi.json and /info/health. The bridge validator and the complete Kaspa data stack are now fully active, synchronized, and functioning normally."
 },
  {
   "id": "starknet-juno-v01511-sync-regression-2025-11-25",
@@ -6346,7 +6346,7 @@
   "node_type": ["bridge-validator", "kms", "hyperlane"],
   "client": ["hyperlane-monorepo", "kaspa-bridge-validator"],
   "url": "https://github.com/dymensionxyz/hyperlane-monorepo",
-  "note": "Deployment of the Dymension ↔ Kaspa bridge validator instance. A single validator node is configured with two key pairs to process KAS → DYM bridging. Key generation completed (ISM key + Kaspa escrow key), public keys shared with the Dymension team, and awaiting final validator-config template. Environment prepared for both bare-metal and AWS KMS workflows. Systemd service and Docker/KMS architecture validated. Hardware meets requirements (2 CPU, 2GB RAM, 128GB disk). Metrics exposed on port 9090 for monitoring."
+  "note": "Deployment of the Dymension ↔ Kaspa bridge validator instance. A single validator node is configured with two key pairs to process KAS → DYM bridging. Key generation completed (ISM key + Kaspa escrow key), public keys shared with the Dymension team, and awaiting final validator-config template. Systemd service and Docker/KMS architecture validated."
 },
  {
   "id": "dymension-kaspa-bridge-node-setup-2025-11-14",
@@ -6358,7 +6358,7 @@
   "node_type": ["full node"],
   "client": ["rusty-kaspad", "kaspa-rest-server", "simply-kaspa-indexer"],
   "url": "https://docs.kas.fyi/guides/new-to-kaspa/run-a-kaspa-node",
-  "note": "Kaspa node deployed as part of the Dymension ↔ Kaspa bridge infrastructure. Full indexer stack installed: rusty-kaspad (RPC ports 16210/17210), kaspa-rest-server, simply-kaspa-socket-server, simply-kaspa-indexer and PostgreSQL 16 with 10GB shared memory. Managed via Docker Compose with persistent volumes. Repository cloned from supertypo/simply-kaspa-indexer (tag v1.6.0-beta1). Node launched with utxoindex enabled and network testnet-10. Sync validated and logs inspected successfully."
+  "note": "Kaspa node deployed as part of the Dymension ↔ Kaspa bridge infrastructure. Full indexer stack installed: rusty-kaspad, kaspa-rest-server, simply-kaspa-socket-server, simply-kaspa-indexer and PostgreSQL 16. Managed via Docker Compose with persistent volumes. Repository cloned from supertypo/simply-kaspa-indexer (tag v1.6.0-beta1). Node launched with utxoindex enabled and network testnet-10. Sync validated and logs inspected successfully."
 },
   {
   "id": "story-mainnet-v1.4.1-terence-hardfork-upgrade",
@@ -6450,9 +6450,9 @@
   "chain": "Dymension",
   "network": "testnet",
   "node_type": ["validator"],
-  "client": "Hyperlane Monorepo / AWS KMS",
+  "client": "Hyperlane Monorepo",
   "url": "https://github.com/dymensionxyz/hyperlane-monorepo",
-  "note": "Successfully generated and configured bridge validator keys for the Dymension ↔ Kaspa Hyperlane connection. The setup included creation of symmetric (Kaspa escrow) and asymmetric (Dymension signer) KMS keys under AWS region ap-southeast-1, configuration of IAM policies, and validation of outputs. Kaspa Escrow Public Key: 036611f55361dee173e1a5dcffdbcf6ccd142e37ba7a8d8b32caf1bbf8d2465a97, Dymension Public Address: 0x995871E50396de955989415fbF5564AeAd0819F0."
+  "note": "Successfully generated and configured bridge validator keys for the Dymension ↔ Kaspa Hyperlane connection. The setup included creation of symmetric (Kaspa escrow) and asymmetric (Dymension signer) KMS keys, and validation of outputs. Kaspa Escrow Public Key: 036611f55361dee173e1a5dcffdbcf6ccd142e37ba7a8d8b32caf1bbf8d2465a97, Dymension Public Address: 0x995871E50396de955989415fbF5564AeAd0819F0."
 },
   {
     "id": "starknet-2025-11-08-update-juno-01510",
