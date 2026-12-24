@@ -1,5 +1,17 @@
 [
  {
+  "id": "flop-testnet-incident-node-memory-2026-12-24",
+  "date": "2026-12-24T00:00:00Z",
+  "incident_type": "incident",
+  "status": "in_progress",
+  "chain": "Flop",
+  "network": "testnet",
+  "node_type": ["validator"],
+  "client": "node-testnet v0.1.790",
+  "note": "Cumulo identified abnormal memory growth on its Flop testnet validator node, which caused several restarts of the node process. The investigation linked the behaviour to a known upstream issue also reported by other operators: unpaged blob listing requests from the data availability service overlapped inside the node and accumulated memory, with a greater effect on archive databases. Cumulo applied a memory limit to the node, set explicit database and trie cache sizes, switched the transaction pool to single-state and enabled automated memory monitoring with controlled restarts. The data availability service was left unchanged, in line with the Flop team's guidance. The node returned to block import and finality after each restart.",
+  "url": "https://github.com/flop-labs/network/issues/2399"
+},
+ {
   "id": "celestia-mainnet-upgrade-celestia-app-v11.0.3-fibre-2026-12-23",
   "date": "2026-12-23T00:00:00Z",
   "incident_type": "upgrade",
