@@ -1,5 +1,17 @@
 [
  {
+  "id": "gnoland-onyx-gnoland-v1.10.0-rc.1-upgrade-2026-12-25",
+  "date": "2026-12-25T16:52:00Z",
+  "incident_type": "upgrade",
+  "status": "completed",
+  "chain": "Gno.land",
+  "network": "testnet (Onyx)",
+  "node_type": ["validator", "rpc"],
+  "client": "gnoland v1.10.0-rc.1",
+  "note": "Cumulo upgraded its Gno.land Onyx testnet nodes from v1.9.0-rc.2 to gnoland v1.10.0-rc.1, a security release, following the coordinated chain halt after block 2118000 set by GovDAO proposal #57. The release binary was downloaded and verified against the published CHECKSUMS.txt ahead of the halt, with halt_height kept at 0 in config.toml, and both the validator and the RPC node were restarted on v1.10.0-rc.1 right after the halt. The chain stayed halted until the gno-core validators restarted on the new release; Cumulo's nodes then resumed with the network and are synchronized.",
+  "url": "https://github.com/gnolang/gno/releases/tag/v1.10.0-rc.1"
+},
+ {
   "id": "flop-testnet-incident-node-memory-2026-12-24",
   "date": "2026-12-24T00:00:00Z",
   "incident_type": "incident",
