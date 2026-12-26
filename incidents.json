@@ -1,5 +1,17 @@
 [
  {
+  "id": "starknet-mainnet-testnet-juno-v0.17.2-upgrade-2026-12-26",
+  "date": "2026-12-26T00:00:00Z",
+  "incident_type": "upgrade",
+  "status": "completed",
+  "chain": "Starknet",
+  "network": "mainnet/testnet",
+  "node_type": ["validator", "rpc"],
+  "client": "Juno v0.17.2",
+  "note": "Cumulo upgraded its Starknet mainnet and testnet nodes to Juno v0.17.2, a release that introduces RPC Sync (syncing committed blocks from another trusted Juno node via --rpc-sync-url and --rpc-sync-mode) along with performance improvements and security and bug fixes. Before rollout, the existing node configurations were tested against the new binary to confirm no flag or default changes and no additional database migration. All nodes were upgraded sequentially, and sync status and attester operation were verified after each upgrade.",
+  "url": "https://github.com/NethermindEth/juno/releases/tag/v0.17.2"
+},
+ {
   "id": "gnoland-onyx-gnoland-v1.10.0-rc.1-upgrade-2026-12-25",
   "date": "2026-12-25T16:52:00Z",
   "incident_type": "upgrade",
