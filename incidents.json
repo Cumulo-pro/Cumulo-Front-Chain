@@ -1,5 +1,28 @@
 [
  {
+  "id": "flop-testnet-validator-pruned-mode-migration-2026-12-25",
+  "date": "2026-12-25T08:46:00Z",
+  "incident_type": "infrastructure_migration",
+  "status": "completed",
+  "chain": "FLOP",
+  "network": "testnet",
+  "node_type": ["validator"],
+  "client": "node-testnet v0.1.790",
+  "note": "Cumulo migrated its FLOP testnet validator from archive to pruned mode, keeping the latest 1000 blocks and 1000 states, after observing growing memory usage in archive mode. The client version was unchanged. Following the migration, memory usage stabilized and the node ran for more than 21 hours without restarts. The validator remains in the active set, is synced to the chain tip and is producing blocks normally."
+},
+{
+  "id": "flop-testnet-rpc-pruned-node-migration-2026-12-23",
+  "date": "2026-12-23T18:50:00Z",
+  "incident_type": "infrastructure_migration",
+  "status": "completed",
+  "chain": "FLOP",
+  "network": "testnet",
+  "node_type": ["rpc"],
+  "client": "node-testnet v0.1.790",
+  "note": "Cumulo migrated its public FLOP testnet RPC from an archive node to a pruned full node, after the archive node fell behind the chain as block load increased. The new node was bootstrapped from the official FLOP pruned snapshot (checksums verified) and keeps the latest 1000 blocks of state. The public HTTPS and WSS endpoints are unchanged. The node was confirmed synced to the chain tip on 2026-12-26, with its finalized block hash checked against the official FLOP public RPC.",
+  "url": "https://cumulo.pro/services/flop_testnet/conect"
+},
+ {
   "id": "starknet-mainnet-testnet-juno-v0.17.2-upgrade-2026-12-26",
   "date": "2026-12-26T00:00:00Z",
   "incident_type": "upgrade",
