@@ -1,5 +1,17 @@
 [
  {
+  "id": "gnoland-mainnet-gnoland-v1.10.0-upgrade-2026-12-26",
+  "date": "2026-12-26T09:15:00Z",
+  "incident_type": "upgrade",
+  "status": "completed",
+  "chain": "Gno.land",
+  "network": "mainnet",
+  "node_type": ["validator", "rpc", "backup"],
+  "client": "gnoland v1.10.0",
+  "note": "Cumulo upgraded its Gno.land mainnet (gnoland-1) nodes from v1.9.0 to gnoland v1.10.0, an urgent security release, through the coordinated chain halt after block 2546700 set by GovDAO proposal #26. Cumulo confirmed its availability to the gno.land team ahead of time and prepared and verified the release binary against the published CHECKSUMS.txt before the halt, with halt_height kept at 0 in config.toml. The validator was restarted on v1.10.0 immediately after the halt, contributing to the voting power needed to resume the chain, and signed the first blocks after the restart; the RPC and backup nodes were upgraded next and all nodes are fully synchronized.",
+  "url": "https://github.com/gnolang/gno/releases/tag/v1.10.0"
+},
+ {
   "id": "flop-testnet-validator-pruned-mode-migration-2026-12-25",
   "date": "2026-12-25T08:46:00Z",
   "incident_type": "infrastructure_migration",
