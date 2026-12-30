@@ -1,5 +1,16 @@
 [
  {
+  "id": "genlayer-bradbury-phase3-validator-decommission-2026-12-30",
+  "date": "2026-12-30T04:56:00Z",
+  "incident_type": "decommission",
+  "status": "completed",
+  "chain": "GenLayer",
+  "network": "testnet (bradbury)",
+  "node_type": ["validator"],
+  "client": "genlayer-node v0.6.1",
+  "note": "Cumulo stopped its GenLayer Bradbury Phase 3 validator node (validator wallet 0x3AC937965764Dd5cD1d638a63CfDAb3eB4e8C264) following GenLayer's confirmation that Bradbury is now mainly for the GenLayer Labs team and that Clarke has become the public testnet. Node data and configuration are retained on the server for now. The Clarke validator (0xc6e6be7904724fadcc8244dc844ffce37ec2dd2d) runs on a separate server and was verified healthy after the shutdown."
+},
+ {
   "id": "espresso-mainnet-validator-infrastructure-migration-2026-12-30",
   "date": "2026-12-30T02:17:00Z",
   "incident_type": "infrastructure_migration",
