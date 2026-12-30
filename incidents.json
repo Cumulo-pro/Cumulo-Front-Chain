@@ -1,5 +1,16 @@
 [
  {
+  "id": "celestia-mocha-bridge-infrastructure-migration-2026-12-30",
+  "date": "2026-12-30T14:45:00Z",
+  "incident_type": "infrastructure_migration",
+  "status": "completed",
+  "chain": "Celestia",
+  "network": "testnet (mocha)",
+  "node_type": ["bridge"],
+  "client": "celestia-node v0.36.2-mocha",
+  "note": "Cumulo migrated its Celestia Mocha-5 bridge node to a new dedicated server, where it now runs alongside a local Mocha consensus node and Cumulo's Celestia mainnet bridge in an isolated setup (separate binary, service, data store and ports, with a memory limit). The new instance was first synced from scratch over the 7-day pruning window using temporary keys while the original bridge kept serving. The original node keys were then moved across, so the bridge kept its existing peer ID (12D3KooWRztCkLfqYLZRbDBcjgf6vm1yGcfDzWmfkbvUreEfS9j6). The cutover took only a few seconds of service interruption. The bridge status publisher and its public endpoint were moved as well, and the previous bridge and its dedicated consensus node were decommissioned."
+},
+ {
   "id": "genlayer-bradbury-phase3-validator-decommission-2026-12-30",
   "date": "2026-12-30T04:56:00Z",
   "incident_type": "decommission",
