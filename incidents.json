@@ -1,5 +1,17 @@
 [
  {
+  "id": "espresso-mainnet-validator-infrastructure-migration-2026-12-30",
+  "date": "2026-12-30T02:17:00Z",
+  "incident_type": "infrastructure_migration",
+  "status": "completed",
+  "chain": "Espresso",
+  "network": "mainnet",
+  "node_type": ["validator"],
+  "client": "espresso-sequencer 0.7.0.7",
+  "note": "Cumulo migrated its Espresso mainnet validator to a new dedicated server with zero downtime. Fresh consensus (BLS and Schnorr) and x25519 keys were generated on the new host, and the validator's on-chain registration was updated through the StakeTableV3 contract with update-consensus-keys and update-network-config, with the P2P address now registered as a DNS name. The previous node kept validating until the new keys became active at the scheduled epoch transition, so no votes were missed during the handover. Monitoring was moved to the new host, and the old node and its auxiliary services were decommissioned.",
+  "url": "https://etherscan.io/tx/0xdc3a238b5f441f8e8be13d77b240813fd2f523d2e864802c6d8ee2f7360fa0ce"
+},
+ {
   "id": "gnoland-mainnet-gnoland-v1.10.0-upgrade-2026-12-26",
   "date": "2026-12-26T09:15:00Z",
   "incident_type": "upgrade",
