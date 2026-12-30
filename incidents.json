@@ -1,5 +1,16 @@
 [
  {
+  "id": "celestia-mainnet-testnet-update-cve-2026-136270-cve-2026-157642-2026-12-30",
+  "date": "2026-12-30T00:00:00Z",
+  "incident_type": "update",
+  "status": "completed",
+  "chain": "Celestia",
+  "network": "mainnet/testnet",
+  "node_type": ["validator", "rpc", "backup", "bridge", "snapshot"],
+  "note": "Cumulo completed a security review of its Celestia mainnet and Mocha testnet infrastructure following the validator advisory on CVE-2026-136270 (glibc local privilege escalation) and CVE-2026-157642 (BunkerBuster, Linux kernel IPv6 firewall bypass). All Celestia nodes were verified to be running a patched glibc version, and the recommended IPv6 mitigation was applied and persisted across them. The same measures were extended to Cumulo's validator and remote signing infrastructure on other networks. Celestia validators continued signing throughout the process, with no node restarts required. The official kernel update will be applied once released by Ubuntu.",
+  "url": "https://ubuntu.com/security/CVE-2026-157642"
+},
+ {
   "id": "celestia-mocha-bridge-infrastructure-migration-2026-12-30",
   "date": "2026-12-30T14:45:00Z",
   "incident_type": "infrastructure_migration",
